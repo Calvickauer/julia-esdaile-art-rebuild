@@ -17,6 +17,7 @@ const sorted = [...all].sort((a,b)=>a.newestRank-b.newestRank);
     {COLLECTIONS.map(c=> <li><a class="chip" href={'?c=' + c.key} data-c={c.key}>{c.label}</a></li>)}
   </ul>
   <p class="count" id="count" aria-live="polite">{all.length} pieces</p>
+  <h2 class="sr-only" id="all-h">All work</h2>
   <div id="view-all" class="grid" style="margin-top:1.5rem">{sorted.map((p,i)=> <Card p={p} eager={i<2} />)}</div>
   <div id="view-collection" hidden>
     {COLLECTIONS.map(c=>{const items=sorted.filter(c.test); return (<section class="coll-section" data-section={c.key} aria-labelledby={'h-'+c.key}><header><h2 id={'h-'+c.key}>{c.label} <span class="count">({items.length})</span></h2><p>{c.blurb}</p></header><div class="grid">{items.map(p=> <Card p={p} />)}</div></section>)})}

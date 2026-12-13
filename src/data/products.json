@@ -4472,7 +4472,10 @@
   "categories": [
    "All Prints"
   ],
-  "collections": [],
+  "collections": [
+   "marine",
+   "florals"
+  ],
   "medium": "Giclée print of an original watercolor painting",
   "size": "",
   "price": 35.0,

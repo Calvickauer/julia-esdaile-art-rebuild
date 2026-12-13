@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 :root{--bg:#f7f4ee;--paper:#fffdf9;--ink:#1d2a30;--muted:#4f5e65;--sea:#2b5a60;--sea-d:#1f4448;--line:#e2dcd1;--mist:#e8eeec;--serif:'Fraunces Variable',Georgia,serif;--sans:'Inter Variable',system-ui,sans-serif;--r:6px}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -75,3 +76,4 @@ dialog.lb::backdrop{background:rgba(10,15,17,.92)}
 .about{display:grid;gap:3rem;align-items:start}@media(min-width:900px){.about{grid-template-columns:1fr 1.2fr}}
 .sold{color:var(--muted);font-weight:400}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
