@@ -1,0 +1,500 @@
+{
+ "https://juliaesdaileart.com/": {
+  "file": "html/_.html",
+  "status": 200,
+  "bytes": 175718,
+  "time": 0.736286
+ },
+ "https://juliaesdaileart.com/about-me/": {
+  "file": "html/_about_me_.html",
+  "status": 200,
+  "bytes": 169150,
+  "time": 0.754154
+ },
+ "https://juliaesdaileart.com/contact/": {
+  "file": "html/_contact_.html",
+  "status": 200,
+  "bytes": 163289,
+  "time": 0.815084
+ },
+ "https://juliaesdaileart.com/events/": {
+  "file": "html/_events_.html",
+  "status": 200,
+  "bytes": 169666,
+  "time": 0.746839
+ },
+ "https://juliaesdaileart.com/homepage/": {
+  "file": "html/_homepage_.html",
+  "status": 200,
+  "bytes": 178567,
+  "time": 0.900277
+ },
+ "https://juliaesdaileart.com/julia-esdaile-art/refund_returns/": {
+  "file": "html/_julia_esdaile_art_refund_returns_.html",
+  "status": 200,
+  "bytes": 160954,
+  "time": 0.837906
+ },
+ "https://juliaesdaileart.com/shop/": {
+  "file": "html/_shop_.html",
+  "status": 404,
+  "bytes": 154196,
+  "time": 0.862149
+ },
+ "https://juliaesdaileart.com/cart/": {
+  "file": "html/_cart_.html",
+  "status": 200,
+  "bytes": 166409,
+  "time": 0.806812
+ },
+ "https://juliaesdaileart.com/hello-world/": {
+  "file": "html/_hello_world_.html",
+  "status": 200,
+  "bytes": 158050,
+  "time": 0.798463
+ },
+ "https://juliaesdaileart.com/category/uncategorized/": {
+  "file": "html/_category_uncategorized_.html",
+  "status": 200,
+  "bytes": 155203,
+  "time": 0.778429
+ },
+ "https://juliaesdaileart.com/product-category/sticker/": {
+  "file": "html/_product_category_sticker_.html",
+  "status": 200,
+  "bytes": 156409,
+  "time": 0.804248
+ },
+ "https://juliaesdaileart.com/product-category/prints/": {
+  "file": "html/_product_category_prints_.html",
+  "status": 200,
+  "bytes": 174461,
+  "time": 0.650504
+ },
+ "https://juliaesdaileart.com/product-category/greeting-cards/": {
+  "file": "html/_product_category_greeting_cards_.html",
+  "status": 200,
+  "bytes": 161352,
+  "time": 0.716861
+ },
+ "https://juliaesdaileart.com/product-category/originals/": {
+  "file": "html/_product_category_originals_.html",
+  "status": 200,
+  "bytes": 166021,
+  "time": 0.821425
+ },
+ "https://juliaesdaileart.com/product/shadows-and-light-mini-painting/": {
+  "file": "html/_product_shadows_and_light_mini_painting_.html",
+  "status": 200,
+  "bytes": 179417,
+  "time": 0.868302
+ },
+ "https://juliaesdaileart.com/product/wandering-beneath-the-trees/": {
+  "file": "html/_product_wandering_beneath_the_trees_.html",
+  "status": 200,
+  "bytes": 180998,
+  "time": 0.875522
+ },
+ "https://juliaesdaileart.com/product/sun-and-waves/": {
+  "file": "html/_product_sun_and_waves_.html",
+  "status": 200,
+  "bytes": 181710,
+  "time": 0.933677
+ },
+ "https://juliaesdaileart.com/product/springon-the-coast/": {
+  "file": "html/_product_springon_the_coast_.html",
+  "status": 200,
+  "bytes": 179970,
+  "time": 1.206288
+ },
+ "https://juliaesdaileart.com/product/last-rays-mini-painting/": {
+  "file": "html/_product_last_rays_mini_painting_.html",
+  "status": 200,
+  "bytes": 180151,
+  "time": 0.836019
+ },
+ "https://juliaesdaileart.com/product/golden-lupine-mini-painting/": {
+  "file": "html/_product_golden_lupine_mini_painting_.html",
+  "status": 200,
+  "bytes": 183426,
+  "time": 0.641512
+ },
+ "https://juliaesdaileart.com/product/evening-dreams/": {
+  "file": "html/_product_evening_dreams_.html",
+  "status": 200,
+  "bytes": 178560,
+  "time": 1.15898
+ },
+ "https://juliaesdaileart.com/product/the-koi-fish-mini-painting/": {
+  "file": "html/_product_the_koi_fish_mini_painting_.html",
+  "status": 200,
+  "bytes": 177848,
+  "time": 0.836524
+ },
+ "https://juliaesdaileart.com/product/greeting-cards-the-sunset-collection/": {
+  "file": "html/_product_greeting_cards_the_sunset_collection_.html",
+  "status": 200,
+  "bytes": 175894,
+  "time": 0.88041
+ },
+ "https://juliaesdaileart.com/product/greeting-cards-the-big-sur-landscapes-collection/": {
+  "file": "html/_product_greeting_cards_the_big_sur_landscapes_collection_.html",
+  "status": 200,
+  "bytes": 175945,
+  "time": 0.683008
+ },
+ "https://juliaesdaileart.com/product/greeting-cards-the-marine-life-collection/": {
+  "file": "html/_product_greeting_cards_the_marine_life_collection_.html",
+  "status": 200,
+  "bytes": 182469,
+  "time": 0.735599
+ },
+ "https://juliaesdaileart.com/product/greeting-cards-the-landscape-collection/": {
+  "file": "html/_product_greeting_cards_the_landscape_collection_.html",
+  "status": 200,
+  "bytes": 182244,
+  "time": 0.886549
+ },
+ "https://juliaesdaileart.com/product/moments-of-contemplation/": {
+  "file": "html/_product_moments_of_contemplation_.html",
+  "status": 200,
+  "bytes": 206382,
+  "time": 1.233159
+ },
+ "https://juliaesdaileart.com/product/stay-here-with-me/": {
+  "file": "html/_product_stay_here_with_me_.html",
+  "status": 200,
+  "bytes": 205801,
+  "time": 0.751041
+ },
+ "https://juliaesdaileart.com/product/i-will-always-walk-with-you/": {
+  "file": "html/_product_i_will_always_walk_with_you_.html",
+  "status": 200,
+  "bytes": 206960,
+  "time": 0.907023
+ },
+ "https://juliaesdaileart.com/product/there-was-magic-in-the-air-on-the-dusky-desert-plains/": {
+  "file": "html/_product_there_was_magic_in_the_air_on_the_dusky_desert_plains_.html",
+  "status": 200,
+  "bytes": 209572,
+  "time": 0.906953
+ },
+ "https://juliaesdaileart.com/product/walking-with-giants/": {
+  "file": "html/_product_walking_with_giants_.html",
+  "status": 200,
+  "bytes": 207107,
+  "time": 0.860252
+ },
+ "https://juliaesdaileart.com/product/feel-of-the-sun/": {
+  "file": "html/_product_feel_of_the_sun_.html",
+  "status": 200,
+  "bytes": 182378,
+  "time": 0.817453
+ },
+ "https://juliaesdaileart.com/product/secrets-of-spring/": {
+  "file": "html/_product_secrets_of_spring_.html",
+  "status": 200,
+  "bytes": 182696,
+  "time": 0.826519
+ },
+ "https://juliaesdaileart.com/product/take-me-back-to-those-redwood-trees-2/": {
+  "file": "html/_product_take_me_back_to_those_redwood_trees_2_.html",
+  "status": 200,
+  "bytes": 182767,
+  "time": 0.885364
+ },
+ "https://juliaesdaileart.com/product/after-the-thunder/": {
+  "file": "html/_product_after_the_thunder_.html",
+  "status": 200,
+  "bytes": 182734,
+  "time": 0.881306
+ },
+ "https://juliaesdaileart.com/product/the-edge-of-a-fairytale/": {
+  "file": "html/_product_the_edge_of_a_fairytale_.html",
+  "status": 200,
+  "bytes": 203466,
+  "time": 0.91029
+ },
+ "https://juliaesdaileart.com/product/the-sentry/": {
+  "file": "html/_product_the_sentry_.html",
+  "status": 200,
+  "bytes": 201452,
+  "time": 1.033009
+ },
+ "https://juliaesdaileart.com/product/sherbert-sunset/": {
+  "file": "html/_product_sherbert_sunset_.html",
+  "status": 200,
+  "bytes": 202010,
+  "time": 0.926098
+ },
+ "https://juliaesdaileart.com/product/salt-dreams-at-dusk/": {
+  "file": "html/_product_salt_dreams_at_dusk_.html",
+  "status": 200,
+  "bytes": 207181,
+  "time": 0.740973
+ },
+ "https://juliaesdaileart.com/product/living-the-california-life-2/": {
+  "file": "html/_product_living_the_california_life_2_.html",
+  "status": 200,
+  "bytes": 203353,
+  "time": 0.830961
+ },
+ "https://juliaesdaileart.com/product/glowing-light-2/": {
+  "file": "html/_product_glowing_light_2_.html",
+  "status": 200,
+  "bytes": 205019,
+  "time": 0.79287
+ },
+ "https://juliaesdaileart.com/product/chasing-sunsets-2/": {
+  "file": "html/_product_chasing_sunsets_2_.html",
+  "status": 200,
+  "bytes": 205260,
+  "time": 0.813462
+ },
+ "https://juliaesdaileart.com/product/golden-glow/": {
+  "file": "html/_product_golden_glow_.html",
+  "status": 200,
+  "bytes": 204941,
+  "time": 0.76544
+ },
+ "https://juliaesdaileart.com/product/where-it-all-began/": {
+  "file": "html/_product_where_it_all_began_.html",
+  "status": 200,
+  "bytes": 206787,
+  "time": 0.921412
+ },
+ "https://juliaesdaileart.com/product/waiting-for-the-stars-2/": {
+  "file": "html/_product_waiting_for_the_stars_2_.html",
+  "status": 200,
+  "bytes": 202467,
+  "time": 1.021542
+ },
+ "https://juliaesdaileart.com/product/evening-stroll/": {
+  "file": "html/_product_evening_stroll_.html",
+  "status": 200,
+  "bytes": 219719,
+  "time": 0.768441
+ },
+ "https://juliaesdaileart.com/product/as-the-sun-sets/": {
+  "file": "html/_product_as_the_sun_sets_.html",
+  "status": 200,
+  "bytes": 195711,
+  "time": 0.847405
+ },
+ "https://juliaesdaileart.com/product/the-long-days-of-summer/": {
+  "file": "html/_product_the_long_days_of_summer_.html",
+  "status": 200,
+  "bytes": 195993,
+  "time": 0.661888
+ },
+ "https://juliaesdaileart.com/product/murrells-inlet/": {
+  "file": "html/_product_murrells_inlet_.html",
+  "status": 200,
+  "bytes": 195790,
+  "time": 0.908659
+ },
+ "https://juliaesdaileart.com/product/golden-hour/": {
+  "file": "html/_product_golden_hour_.html",
+  "status": 200,
+  "bytes": 195880,
+  "time": 0.833614
+ },
+ "https://juliaesdaileart.com/product/golden-gate-bridge/": {
+  "file": "html/_product_golden_gate_bridge_.html",
+  "status": 200,
+  "bytes": 196260,
+  "time": 0.759945
+ },
+ "https://juliaesdaileart.com/product/wilderness/": {
+  "file": "html/_product_wilderness_.html",
+  "status": 200,
+  "bytes": 195130,
+  "time": 0.872313
+ },
+ "https://juliaesdaileart.com/product/big-sur-dreaming/": {
+  "file": "html/_product_big_sur_dreaming_.html",
+  "status": 200,
+  "bytes": 196921,
+  "time": 23.743646
+ },
+ "https://juliaesdaileart.com/product/take-me-back-to-those-redwood-trees/": {
+  "file": "html/_product_take_me_back_to_those_redwood_trees_.html",
+  "status": 200,
+  "bytes": 180116,
+  "time": 0.908086
+ },
+ "https://juliaesdaileart.com/product/western-tanager/": {
+  "file": "html/_product_western_tanager_.html",
+  "status": 200,
+  "bytes": 210801,
+  "time": 0.90006
+ },
+ "https://juliaesdaileart.com/product/find-me-down-by-the-river/": {
+  "file": "html/_product_find_me_down_by_the_river_.html",
+  "status": 200,
+  "bytes": 197275,
+  "time": 0.666911
+ },
+ "https://juliaesdaileart.com/product/butterfly-valley/": {
+  "file": "html/_product_butterfly_valley_.html",
+  "status": 200,
+  "bytes": 194878,
+  "time": 0.760378
+ },
+ "https://juliaesdaileart.com/product/the-peregrine/": {
+  "file": "html/_product_the_peregrine_.html",
+  "status": 200,
+  "bytes": 197177,
+  "time": 1.846343
+ },
+ "https://juliaesdaileart.com/product/desert-blooms/": {
+  "file": "html/_product_desert_blooms_.html",
+  "status": 200,
+  "bytes": 215849,
+  "time": 0.688096
+ },
+ "https://juliaesdaileart.com/product/between-darkness-and-light/": {
+  "file": "html/_product_between_darkness_and_light_.html",
+  "status": 200,
+  "bytes": 218474,
+  "time": 0.869519
+ },
+ "https://juliaesdaileart.com/product/greeting-cards-birds-of-california/": {
+  "file": "html/_product_greeting_cards_birds_of_california_.html",
+  "status": 200,
+  "bytes": 181765,
+  "time": 0.886589
+ },
+ "https://juliaesdaileart.com/product/dive-into-the-forest/": {
+  "file": "html/_product_dive_into_the_forest_.html",
+  "status": 200,
+  "bytes": 202134,
+  "time": 0.877508
+ },
+ "https://juliaesdaileart.com/product/leap-of-faith/": {
+  "file": "html/_product_leap_of_faith_.html",
+  "status": 200,
+  "bytes": 201349,
+  "time": 0.881961
+ },
+ "https://juliaesdaileart.com/product/float-on-by/": {
+  "file": "html/_product_float_on_by_.html",
+  "status": 200,
+  "bytes": 195423,
+  "time": 0.886052
+ },
+ "https://juliaesdaileart.com/product/threshing-around/": {
+  "file": "html/_product_threshing_around_.html",
+  "status": 200,
+  "bytes": 205498,
+  "time": 0.690749
+ },
+ "https://juliaesdaileart.com/product/a-moment-in-the-universe-2/": {
+  "file": "html/_product_a_moment_in_the_universe_2_.html",
+  "status": 200,
+  "bytes": 207594,
+  "time": 0.816623
+ },
+ "https://juliaesdaileart.com/product/stickers/": {
+  "file": "html/_product_stickers_.html",
+  "status": 200,
+  "bytes": 196951,
+  "time": 0.762167
+ },
+ "https://juliaesdaileart.com/product/the-shark-and-the-firewheel/": {
+  "file": "html/_product_the_shark_and_the_firewheel_.html",
+  "status": 200,
+  "bytes": 206468,
+  "time": 0.751428
+ },
+ "https://juliaesdaileart.com/product/swimming-into-the-light/": {
+  "file": "html/_product_swimming_into_the_light_.html",
+  "status": 200,
+  "bytes": 212728,
+  "time": 0.834175
+ },
+ "https://juliaesdaileart.com/product/morro-rock/": {
+  "file": "html/_product_morro_rock_.html",
+  "status": 200,
+  "bytes": 205328,
+  "time": 0.764671
+ },
+ "https://juliaesdaileart.com/product/destiny/": {
+  "file": "html/_product_destiny_.html",
+  "status": 200,
+  "bytes": 205299,
+  "time": 0.864312
+ },
+ "https://juliaesdaileart.com/product/of-wisdom-love-and-light/": {
+  "file": "html/_product_of_wisdom_love_and_light_.html",
+  "status": 200,
+  "bytes": 220224,
+  "time": 0.887069
+ },
+ "https://juliaesdaileart.com/product/contemplating-the-beyond/": {
+  "file": "html/_product_contemplating_the_beyond_.html",
+  "status": 200,
+  "bytes": 201392,
+  "time": 0.773416
+ },
+ "https://juliaesdaileart.com/product/a-drop-in-the-ocean/": {
+  "file": "html/_product_a_drop_in_the_ocean_.html",
+  "status": 200,
+  "bytes": 205971,
+  "time": 0.973553
+ },
+ "https://juliaesdaileart.com/product/asilomar-sunset/": {
+  "file": "html/_product_asilomar_sunset_.html",
+  "status": 200,
+  "bytes": 195309,
+  "time": 0.812819
+ },
+ "https://juliaesdaileart.com/product/spring-at-bixby/": {
+  "file": "html/_product_spring_at_bixby_.html",
+  "status": 200,
+  "bytes": 211669,
+  "time": 0.803434
+ },
+ "https://juliaesdaileart.com/product/an-owl-in-the-night/": {
+  "file": "html/_product_an_owl_in_the_night_.html",
+  "status": 200,
+  "bytes": 206548,
+  "time": 0.859494
+ },
+ "https://juliaesdaileart.com/product/flowers-and-jellies/": {
+  "file": "html/_product_flowers_and_jellies_.html",
+  "status": 200,
+  "bytes": 206778,
+  "time": 0.838175
+ },
+ "https://juliaesdaileart.com/product/hermit-crab-lovers/": {
+  "file": "html/_product_hermit_crab_lovers_.html",
+  "status": 200,
+  "bytes": 196038,
+  "time": 0.817086
+ },
+ "https://juliaesdaileart.com/product/diamond-seals-print-with-gold-leaf/": {
+  "file": "html/_product_diamond_seals_print_with_gold_leaf_.html",
+  "status": 200,
+  "bytes": 212282,
+  "time": 0.699243
+ },
+ "https://juliaesdaileart.com/product/of-seals-and-lovers/": {
+  "file": "html/_product_of_seals_and_lovers_.html",
+  "status": 200,
+  "bytes": 195341,
+  "time": 0.675643
+ },
+ "https://juliaesdaileart.com/product/magic-carpet-ride/": {
+  "file": "html/_product_magic_carpet_ride_.html",
+  "status": 200,
+  "bytes": 196130,
+  "time": 27.804002
+ },
+ "https://juliaesdaileart.com/product/everlasting-light/": {
+  "file": "html/_product_everlasting_light_.html",
+  "status": 200,
+  "bytes": 197757,
+  "time": 1.000377
+ }
+}

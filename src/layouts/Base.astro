@@ -1,0 +1,48 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { url } from '../lib/data';
+const { title, description, image, jsonld, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = image ? new URL(image, Astro.site).href : undefined;
+const full = title === 'Julia Esdaile Art' ? title : title + ' · Julia Esdaile Art';
+const nav = [['', 'Home'], ['gallery/', 'Gallery'], ['about/', 'About'], ['contact/', 'Contact']];
+const here = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{full}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+<meta property="og:type" content={jsonld && jsonld['@type'] === 'Product' ? 'product' : 'website'} />
+<meta property="og:site_name" content="Julia Esdaile Art" />
+<meta property="og:title" content={full} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+{ogImage && <meta property="og:image" content={ogImage} />}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#f7f4ee" />
+<link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+<link rel="sitemap" href={url('sitemap-index.xml')} />
+{jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href={url('')}>Julia Esdaile <span>Art</span></a>
+  <nav aria-label="Main"><ul>{nav.map(([h, l]) => <li><a href={url(h)} aria-current={here === url(h) ? 'page' : undefined}>{l}</a></li>)}</ul></nav>
+</header>
+<main id="main"><slot /></main>
+<footer class="site-footer">
+  <p class="brand">Julia Esdaile <span>Art</span></p>
+  <p>Original paintings and prints of the California coast.</p>
+  <p><a href="mailto:julia@juliaesdaileart.com">julia@juliaesdaileart.com</a> · <a href="https://juliaesdaileart.com/cart/">Cart &amp; checkout on juliaesdaileart.com</a></p>
+  <p class="fine">Preview rebuild. Purchases are completed on the existing juliaesdaileart.com shop.</p>
+</footer>
+</body>
+</html>

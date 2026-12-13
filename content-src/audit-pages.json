@@ -1,0 +1,2253 @@
+{
+ "https://juliaesdaileart.com/": {
+  "status": 200,
+  "bytes": 175718,
+  "time": 0.736286,
+  "title": "Julia Esdaile Art \u2013 Creating beautiful Watercolor Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [],
+  "h": {
+   "h2": 1,
+   "h1": 1
+  },
+  "imgs": 3,
+  "noalt": 3,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/about-me/": {
+  "status": 200,
+  "bytes": 169150,
+  "time": 0.754154,
+  "title": "About Me \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/about-me/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [],
+  "h": {
+   "h1": 1
+  },
+  "imgs": 1,
+  "noalt": 1,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/contact/": {
+  "status": 200,
+  "bytes": 163289,
+  "time": 0.815084,
+  "title": "Contact Me \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/contact/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [],
+  "h": {
+   "h1": 1,
+   "h2": 1
+  },
+  "imgs": 2,
+  "noalt": 2,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/events/": {
+  "status": 200,
+  "bytes": 169666,
+  "time": 0.746839,
+  "title": "2026 Events \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/events/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [],
+  "h": {
+   "h1": 1
+  },
+  "imgs": 2,
+  "noalt": 2,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/homepage/": {
+  "status": 200,
+  "bytes": 178567,
+  "time": 0.900277,
+  "title": "Store \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": null,
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem"
+  ],
+  "h": {
+   "h2": 5
+  },
+  "imgs": 16,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/julia-esdaile-art/refund_returns/": {
+  "status": 200,
+  "bytes": 160954,
+  "time": 0.837906,
+  "title": "Refund and Returns Policy \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/julia-esdaile-art/refund_returns/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "MerchantReturnPolicy",
+   "OnlineStore"
+  ],
+  "h": {
+   "h1": 1,
+   "h3": 1,
+   "h2": 5
+  },
+  "imgs": 0,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/shop/": {
+  "status": 404
+ },
+ "https://juliaesdaileart.com/cart/": {
+  "status": 200,
+  "bytes": 166409,
+  "time": 0.806812,
+  "title": "Cart \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/cart/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large, noindex, follow",
+  "ld": [],
+  "h": {
+   "h1": 1,
+   "h3": 1
+  },
+  "imgs": 0,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/hello-world/": {
+  "status": 200,
+  "bytes": 158050,
+  "time": 0.798463,
+  "title": "Hello world! \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/hello-world/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [],
+  "h": {
+   "h2": 1,
+   "h1": 1
+  },
+  "imgs": 1,
+  "noalt": 1,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/category/uncategorized/": {
+  "status": 200,
+  "bytes": 155203,
+  "time": 0.778429,
+  "title": "Uncategorized \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": null,
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [],
+  "h": {
+   "h1": 1,
+   "h2": 1
+  },
+  "imgs": 0,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product-category/sticker/": {
+  "status": 200,
+  "bytes": 156409,
+  "time": 0.804248,
+  "title": "Sticker \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": null,
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem"
+  ],
+  "h": {
+   "h2": 1
+  },
+  "imgs": 1,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product-category/prints/": {
+  "status": 200,
+  "bytes": 174461,
+  "time": 0.650504,
+  "title": "All Prints \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": null,
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem"
+  ],
+  "h": {
+   "h2": 12
+  },
+  "imgs": 12,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product-category/greeting-cards/": {
+  "status": 200,
+  "bytes": 161352,
+  "time": 0.716861,
+  "title": "Greeting Cards \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": null,
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem"
+  ],
+  "h": {
+   "h2": 5
+  },
+  "imgs": 5,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product-category/originals/": {
+  "status": 200,
+  "bytes": 166021,
+  "time": 0.821425,
+  "title": "Originals \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": null,
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem"
+  ],
+  "h": {
+   "h2": 9
+  },
+  "imgs": 9,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/shadows-and-light-mini-painting/": {
+  "status": 200,
+  "bytes": 179417,
+  "time": 0.868302,
+  "title": "Shadows and Light mini painting \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/shadows-and-light-mini-painting/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 6,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/wandering-beneath-the-trees/": {
+  "status": 200,
+  "bytes": 180998,
+  "time": 0.875522,
+  "title": "Wandering beneath the Trees \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/wandering-beneath-the-trees/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 9,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/sun-and-waves/": {
+  "status": 200,
+  "bytes": 181710,
+  "time": 0.933677,
+  "title": "Sun and Waves \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/sun-and-waves/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 9,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/springon-the-coast/": {
+  "status": 200,
+  "bytes": 179970,
+  "time": 1.206288,
+  "title": "Spring on the Coast \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/springon-the-coast/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 7,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/last-rays-mini-painting/": {
+  "status": 200,
+  "bytes": 180151,
+  "time": 0.836019,
+  "title": "Last Rays mini painting \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/last-rays-mini-painting/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 7,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/golden-lupine-mini-painting/": {
+  "status": 200,
+  "bytes": 183426,
+  "time": 0.641512,
+  "title": "Golden Lupine Mini painting \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/golden-lupine-mini-painting/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 9,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/evening-dreams/": {
+  "status": 200,
+  "bytes": 178560,
+  "time": 1.15898,
+  "title": "Evening Dreams \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/evening-dreams/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 6,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/the-koi-fish-mini-painting/": {
+  "status": 200,
+  "bytes": 177848,
+  "time": 0.836524,
+  "title": "The Koi Fish Mini painting \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/the-koi-fish-mini-painting/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 6,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/greeting-cards-the-sunset-collection/": {
+  "status": 200,
+  "bytes": 175894,
+  "time": 0.88041,
+  "title": "Greeting Cards \u2013 The Sunset Collection \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/greeting-cards-the-sunset-collection/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 5,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/greeting-cards-the-big-sur-landscapes-collection/": {
+  "status": 200,
+  "bytes": 175945,
+  "time": 0.683008,
+  "title": "Greeting Cards \u2013 The Big Sur Landscapes Collection \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/greeting-cards-the-big-sur-landscapes-collection/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 5,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/greeting-cards-the-marine-life-collection/": {
+  "status": 200,
+  "bytes": 182469,
+  "time": 0.735599,
+  "title": "Greeting Cards \u2013 The Marine Life Collection \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/greeting-cards-the-marine-life-collection/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 9,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/greeting-cards-the-landscape-collection/": {
+  "status": 200,
+  "bytes": 182244,
+  "time": 0.886549,
+  "title": "Greeting Cards \u2013 The Landscape Collection \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/greeting-cards-the-landscape-collection/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 9,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/moments-of-contemplation/": {
+  "status": 200,
+  "bytes": 206382,
+  "time": 1.233159,
+  "title": "Moments of Contemplation \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/moments-of-contemplation/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 10,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/stay-here-with-me/": {
+  "status": 200,
+  "bytes": 205801,
+  "time": 0.751041,
+  "title": "Stay Here With Me \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/stay-here-with-me/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 10,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/i-will-always-walk-with-you/": {
+  "status": 200,
+  "bytes": 206960,
+  "time": 0.907023,
+  "title": "I will Always Walk with You \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/i-will-always-walk-with-you/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 10,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/there-was-magic-in-the-air-on-the-dusky-desert-plains/": {
+  "status": 200,
+  "bytes": 209572,
+  "time": 0.906953,
+  "title": "There Was Magic in the Air on the Dusky Desert Plains \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/there-was-magic-in-the-air-on-the-dusky-desert-plains/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 10,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/walking-with-giants/": {
+  "status": 200,
+  "bytes": 207107,
+  "time": 0.860252,
+  "title": "Walking with Giants \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/walking-with-giants/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 10,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/feel-of-the-sun/": {
+  "status": 200,
+  "bytes": 182378,
+  "time": 0.817453,
+  "title": "Feel of the Sun \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/feel-of-the-sun/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 7,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/secrets-of-spring/": {
+  "status": 200,
+  "bytes": 182696,
+  "time": 0.826519,
+  "title": "Secrets of Spring \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/secrets-of-spring/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 7,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/take-me-back-to-those-redwood-trees-2/": {
+  "status": 200,
+  "bytes": 182767,
+  "time": 0.885364,
+  "title": "Take Me Back to those Redwood Trees \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/take-me-back-to-those-redwood-trees-2/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 7,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/after-the-thunder/": {
+  "status": 200,
+  "bytes": 182734,
+  "time": 0.881306,
+  "title": "After the Thunder \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/after-the-thunder/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 7,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/the-edge-of-a-fairytale/": {
+  "status": 200,
+  "bytes": 203466,
+  "time": 0.91029,
+  "title": "The Edge of a Fairytale \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/the-edge-of-a-fairytale/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 10,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/the-sentry/": {
+  "status": 200,
+  "bytes": 201452,
+  "time": 1.033009,
+  "title": "The Sentry \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/the-sentry/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 10,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/sherbert-sunset/": {
+  "status": 200,
+  "bytes": 202010,
+  "time": 0.926098,
+  "title": "Sherbert Sunset \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/sherbert-sunset/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 10,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/salt-dreams-at-dusk/": {
+  "status": 200,
+  "bytes": 207181,
+  "time": 0.740973,
+  "title": "Salt Dreams at Dusk \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/salt-dreams-at-dusk/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 10,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/living-the-california-life-2/": {
+  "status": 200,
+  "bytes": 203353,
+  "time": 0.830961,
+  "title": "Living the California Life \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/living-the-california-life-2/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 10,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/glowing-light-2/": {
+  "status": 200,
+  "bytes": 205019,
+  "time": 0.79287,
+  "title": "Glowing Light \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/glowing-light-2/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 10,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/chasing-sunsets-2/": {
+  "status": 200,
+  "bytes": 205260,
+  "time": 0.813462,
+  "title": "Chasing Sunsets \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/chasing-sunsets-2/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 10,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/golden-glow/": {
+  "status": 200,
+  "bytes": 204941,
+  "time": 0.76544,
+  "title": "Golden Glow \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/golden-glow/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 10,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/where-it-all-began/": {
+  "status": 200,
+  "bytes": 206787,
+  "time": 0.921412,
+  "title": "Where it all Began \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/where-it-all-began/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 10,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/waiting-for-the-stars-2/": {
+  "status": 200,
+  "bytes": 202467,
+  "time": 1.021542,
+  "title": "Waiting for the Stars \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/waiting-for-the-stars-2/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/evening-stroll/": {
+  "status": 200,
+  "bytes": 219719,
+  "time": 0.768441,
+  "title": "Evening Stroll \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/evening-stroll/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 16,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/as-the-sun-sets/": {
+  "status": 200,
+  "bytes": 195711,
+  "time": 0.847405,
+  "title": "As the Sun Sets \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/as-the-sun-sets/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/the-long-days-of-summer/": {
+  "status": 200,
+  "bytes": 195993,
+  "time": 0.661888,
+  "title": "The Long Days of Summer \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/the-long-days-of-summer/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/murrells-inlet/": {
+  "status": 200,
+  "bytes": 195790,
+  "time": 0.908659,
+  "title": "Murrells Inlet \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/murrells-inlet/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/golden-hour/": {
+  "status": 200,
+  "bytes": 195880,
+  "time": 0.833614,
+  "title": "Golden Hour \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/golden-hour/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/golden-gate-bridge/": {
+  "status": 200,
+  "bytes": 196260,
+  "time": 0.759945,
+  "title": "Golden Gate Bridge \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/golden-gate-bridge/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/wilderness/": {
+  "status": 200,
+  "bytes": 195130,
+  "time": 0.872313,
+  "title": "Wilderness \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/wilderness/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/big-sur-dreaming/": {
+  "status": 200,
+  "bytes": 196921,
+  "time": 23.743646,
+  "title": "Big Sur Dreaming \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/big-sur-dreaming/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/take-me-back-to-those-redwood-trees/": {
+  "status": 200,
+  "bytes": 180116,
+  "time": 0.908086,
+  "title": "Take Me Back to Those Redwood Trees \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/take-me-back-to-those-redwood-trees/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 6,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/western-tanager/": {
+  "status": 200,
+  "bytes": 210801,
+  "time": 0.90006,
+  "title": "Western Tanager \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/western-tanager/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/find-me-down-by-the-river/": {
+  "status": 200,
+  "bytes": 197275,
+  "time": 0.666911,
+  "title": "Find Me Down by the River \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/find-me-down-by-the-river/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/butterfly-valley/": {
+  "status": 200,
+  "bytes": 194878,
+  "time": 0.760378,
+  "title": "Butterfly Valley \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/butterfly-valley/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/the-peregrine/": {
+  "status": 200,
+  "bytes": 197177,
+  "time": 1.846343,
+  "title": "The Peregrine \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/the-peregrine/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/desert-blooms/": {
+  "status": 200,
+  "bytes": 215849,
+  "time": 0.688096,
+  "title": "Desert Blooms \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/desert-blooms/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 14,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/between-darkness-and-light/": {
+  "status": 200,
+  "bytes": 218474,
+  "time": 0.869519,
+  "title": "Between Darkness and Light \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/between-darkness-and-light/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 14,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/greeting-cards-birds-of-california/": {
+  "status": 200,
+  "bytes": 181765,
+  "time": 0.886589,
+  "title": "Greeting Cards \u2013 \u2018Birds of California\u2019 \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/greeting-cards-birds-of-california/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 9,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/dive-into-the-forest/": {
+  "status": 200,
+  "bytes": 202134,
+  "time": 0.877508,
+  "title": "Dive into the Forest \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/dive-into-the-forest/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/leap-of-faith/": {
+  "status": 200,
+  "bytes": 201349,
+  "time": 0.881961,
+  "title": "Leap of Faith \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/leap-of-faith/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/float-on-by/": {
+  "status": 200,
+  "bytes": 195423,
+  "time": 0.886052,
+  "title": "Float on By \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/float-on-by/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/threshing-around/": {
+  "status": 200,
+  "bytes": 205498,
+  "time": 0.690749,
+  "title": "Threshing Around \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/threshing-around/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/a-moment-in-the-universe-2/": {
+  "status": 200,
+  "bytes": 207594,
+  "time": 0.816623,
+  "title": "A Moment in the Universe \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/a-moment-in-the-universe-2/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 10,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/stickers/": {
+  "status": 200,
+  "bytes": 196951,
+  "time": 0.762167,
+  "title": "Stickers \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/stickers/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "BreadcrumbList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Product",
+   "UnitPriceSpecification"
+  ],
+  "h": {
+   "h1": 1
+  },
+  "imgs": 6,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/the-shark-and-the-firewheel/": {
+  "status": 200,
+  "bytes": 206468,
+  "time": 0.751428,
+  "title": "The Shark and the Firewheel \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/the-shark-and-the-firewheel/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 10,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/swimming-into-the-light/": {
+  "status": 200,
+  "bytes": 212728,
+  "time": 0.834175,
+  "title": "Swimming Into The Light \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/swimming-into-the-light/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 12,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/morro-rock/": {
+  "status": 200,
+  "bytes": 205328,
+  "time": 0.764671,
+  "title": "Morro Rock \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/morro-rock/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 12,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/destiny/": {
+  "status": 200,
+  "bytes": 205299,
+  "time": 0.864312,
+  "title": "Destiny \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/destiny/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 10,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/of-wisdom-love-and-light/": {
+  "status": 200,
+  "bytes": 220224,
+  "time": 0.887069,
+  "title": "Of Wisdom, Love and Light \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/of-wisdom-love-and-light/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 14,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/contemplating-the-beyond/": {
+  "status": 200,
+  "bytes": 201392,
+  "time": 0.773416,
+  "title": "Contemplating the Beyond \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/contemplating-the-beyond/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/a-drop-in-the-ocean/": {
+  "status": 200,
+  "bytes": 205971,
+  "time": 0.973553,
+  "title": "A Drop in the Ocean \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/a-drop-in-the-ocean/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/asilomar-sunset/": {
+  "status": 200,
+  "bytes": 195309,
+  "time": 0.812819,
+  "title": "Asilomar Sunset \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/asilomar-sunset/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/spring-at-bixby/": {
+  "status": 200,
+  "bytes": 211669,
+  "time": 0.803434,
+  "title": "Bixby in the Spring \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/spring-at-bixby/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 14,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/an-owl-in-the-night/": {
+  "status": 200,
+  "bytes": 206548,
+  "time": 0.859494,
+  "title": "An Owl in the Night \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/an-owl-in-the-night/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 10,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/flowers-and-jellies/": {
+  "status": 200,
+  "bytes": 206778,
+  "time": 0.838175,
+  "title": "Through the Window \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/flowers-and-jellies/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 12,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/hermit-crab-lovers/": {
+  "status": 200,
+  "bytes": 196038,
+  "time": 0.817086,
+  "title": "Hermit Crab Lovers \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/hermit-crab-lovers/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/diamond-seals-print-with-gold-leaf/": {
+  "status": 200,
+  "bytes": 212282,
+  "time": 0.699243,
+  "title": "Devotion \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/diamond-seals-print-with-gold-leaf/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 12,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/of-seals-and-lovers/": {
+  "status": 200,
+  "bytes": 195341,
+  "time": 0.675643,
+  "title": "Of Seals and Lovers \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/of-seals-and-lovers/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/magic-carpet-ride/": {
+  "status": 200,
+  "bytes": 196130,
+  "time": 27.804002,
+  "title": "Magic Carpet Ride \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/magic-carpet-ride/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ },
+ "https://juliaesdaileart.com/product/everlasting-light/": {
+  "status": 200,
+  "bytes": 197757,
+  "time": 1.000377,
+  "title": "Everlasting Light \u2013 Julia Esdaile Art",
+  "desc": null,
+  "og:title": null,
+  "og:image": null,
+  "twitter": null,
+  "canonical": "https://juliaesdaileart.com/product/everlasting-light/",
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1",
+  "robots": "max-image-preview:large",
+  "ld": [
+   "AggregateOffer",
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "Product"
+  ],
+  "h": {
+   "h1": 1,
+   "h2": 5
+  },
+  "imgs": 8,
+  "noalt": 0,
+  "unlabeled": 0,
+  "lang": "en-US"
+ }
+}

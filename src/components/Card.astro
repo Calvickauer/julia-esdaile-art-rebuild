@@ -1,0 +1,22 @@
+---
+import Pic from './Pic.astro';
+import { url, priceLabel, KIND, altFor, visibleImages, collectionsOf, type Product } from '../lib/data';
+const { p, eager = false } = Astro.props as { p: Product; eager?: boolean };
+const im = visibleImages(p)[0];
+const cols = collectionsOf(p).map((c) => c.key).join(' ');
+const meta = [p.medium || KIND[p.kind], p.size].filter(Boolean).join(' · ');
+---
+<article class="card" data-c={cols} data-price={p.priceMin} data-rank={p.newestRank} data-id={p.id}>
+  <a class="card-img" href={url('work/' + p.slug + '/')} tabindex="-1" aria-hidden="true">
+    {im ? <Pic file={im.file} alt="" eager={eager} /> : <div class="noimg">Image unavailable</div>}
+  </a>
+  <div class="card-body">
+    <h3 class="card-title"><a href={url('work/' + p.slug + '/')}>{p.title}</a></h3>
+    <p class="card-meta">{meta}</p>
+    <p class="card-price">{priceLabel(p)}{!p.inStock && <span class="sold"> · Sold out</span>}</p>
+    <div class="card-actions">
+      <a class="btn btn-ghost" href={url('work/' + p.slug + '/')} aria-label={'View ' + p.title}>View</a>
+      <a class="btn" href={p.permalink} aria-label={'Buy ' + p.title + ' on the Julia Esdaile Art shop'}>Buy</a>
+    </div>
+  </div>
+</article>

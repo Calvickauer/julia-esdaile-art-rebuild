@@ -1,0 +1,1 @@
+export function GET({ site }: { site: URL }) { const b = import.meta.env.BASE_URL.replace(/\/?$/, '/'); return new Response('User-agent: *\nAllow: /\n\nSitemap: ' + new URL(b + 'sitemap-index.xml', site).href + '\n'); }

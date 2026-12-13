@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { all, COLLECTIONS, url } from '../lib/data';
+const sorted = [...all].sort((a,b)=>a.newestRank-b.newestRank);
+---
+<Base title="Gallery" description={'Browse all ' + all.length + ' original paintings, giclée prints, greeting cards and stickers by Julia Esdaile, by collection or price.'} image={url('img/' + all[0].images[0].file + '-1200.webp')}>
+<div class="wrap">
+  <h1>Gallery</h1>
+  <p class="lede">Original paintings, giclée prints, greeting cards and stickers. Purchases are completed on Julia's existing shop.</p>
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Gallery view"><button type="button" data-view="all" aria-pressed="true">All</button><button type="button" data-view="collection" aria-pressed="false">By collection</button></div>
+    <div><label for="sort">Sort</label><select id="sort"><option value="newest">Newest</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></div>
+  </div>
+  <ul class="chips" aria-label="Filter by collection">
+    <li><a class="chip" href="?" data-c="" aria-current="true">All work</a></li>
+    {COLLECTIONS.map(c=> <li><a class="chip" href={'?c=' + c.key} data-c={c.key}>{c.label}</a></li>)}
+  </ul>
+  <p class="count" id="count" aria-live="polite">{all.length} pieces</p>
+  <div id="view-all" class="grid" style="margin-top:1.5rem">{sorted.map((p,i)=> <Card p={p} eager={i<2} />)}</div>
+  <div id="view-collection" hidden>
+    {COLLECTIONS.map(c=>{const items=sorted.filter(c.test); return (<section class="coll-section" data-section={c.key} aria-labelledby={'h-'+c.key}><header><h2 id={'h-'+c.key}>{c.label} <span class="count">({items.length})</span></h2><p>{c.blurb}</p></header><div class="grid">{items.map(p=> <Card p={p} />)}</div></section>)})}
+  </div>
+</div>
+<script>
+const q = () => new URLSearchParams(location.search);
+const views = { all: document.getElementById('view-all')!, collection: document.getElementById('view-collection')! };
+const sortSel = document.getElementById('sort') as HTMLSelectElement;
+const count = document.getElementById('count')!;
+function apply(){
+  const p = q(); const view = p.get('view')==='collection'?'collection':'all'; const c = p.get('c')||''; const sort = p.get('sort')||'newest';
+  views.all.hidden = view!=='all'; views.collection.hidden = view!=='collection';
+  document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.view===view)));
+  document.querySelectorAll<HTMLAnchorElement>('.chip').forEach(a=>{ a.setAttribute('aria-current', String((a.dataset.c||'')===c)); const n=new URLSearchParams(p); c===a.dataset.c; if(a.dataset.c) n.set('c',a.dataset.c); else n.delete('c'); a.href='?'+n.toString(); });
+  sortSel.value = sort;
+  const cmp = (a:HTMLElement,b:HTMLElement)=> sort==='price-asc'? (+a.dataset.price!- +b.dataset.price!) : sort==='price-desc'? (+b.dataset.price!- +a.dataset.price!) : (+a.dataset.rank!- +b.dataset.rank!);
+  document.querySelectorAll<HTMLElement>('.grid').forEach(g=>{ [...g.children as any as HTMLElement[]].sort(cmp).forEach(el=>g.appendChild(el)); });
+  let shown=0;
+  views.all.querySelectorAll<HTMLElement>('.card').forEach(el=>{ const ok=!c||el.dataset.c!.split(' ').includes(c); el.hidden=!ok; if(ok) shown++; });
+  views.collection.querySelectorAll<HTMLElement>('[data-section]').forEach(s=>{ s.hidden = !!c && s.dataset.section!==c; });
+  if(view==='collection') shown = [...views.collection.querySelectorAll<HTMLElement>('[data-section]:not([hidden]) .card')].length;
+  count.textContent = shown + (shown===1?' piece':' pieces') + (view==='collection' && !c ? ' across collections' : '');
+}
+function go(mut:(p:URLSearchParams)=>void){ const p=q(); mut(p); history.pushState(null,'', '?'+p.toString()); apply(); }
+document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(b=>b.addEventListener('click',()=>go(p=>{ b.dataset.view==='all'?p.delete('view'):p.set('view',b.dataset.view!); })));
+document.querySelectorAll<HTMLAnchorElement>('.chip').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); go(p=>{ a.dataset.c? p.set('c',a.dataset.c): p.delete('c'); }); }));
+sortSel.addEventListener('change',()=>go(p=>{ sortSel.value==='newest'?p.delete('sort'):p.set('sort',sortSel.value); }));
+addEventListener('popstate', apply);
+apply();
+</script>
+</Base>

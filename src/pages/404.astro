@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/data';
+---
+<Base title="Page not found" description="This page could not be found." noindex>
+<div class="wrap prose" style="padding:4rem 0;text-align:center;margin:0 auto">
+  <p class="eyebrow">404</p><h1>This page drifted out to sea</h1>
+  <p>The page you were looking for isn't here. Try the gallery instead.</p>
+  <p><a class="btn" href={url('gallery/')}>Go to the gallery</a> <a class="btn btn-ghost" href={url('')}>Home</a></p>
+</div>
+</Base>

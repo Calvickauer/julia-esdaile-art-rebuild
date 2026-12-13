@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+content-src/images-orig/
+content-src/html/
+*.log
+lh/*.json

@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Pic from '../../components/Pic.astro';
+import { all, url, img, money, priceLabel, KIND, altFor, visibleImages, collectionsOf, type Product } from '../../lib/data';
+export function getStaticPaths(){ return all.map(p=>({ params:{ slug:p.slug }, props:{ p } })); }
+const { p } = Astro.props as { p: Product };
+const ims = visibleImages(p);
+const cols = collectionsOf(p);
+const subj = cols.filter(c=>!['prints','originals','cards'].includes(c.key));
+const pool = (subj.length?subj:cols);
+const related = all.filter(o=>o.id!==p.id && pool.some(c=>c.test(o))).sort((a,b)=>a.newestRank-b.newestRank).slice(0,4);
+const first = ims[0] && img(ims[0].file);
+const site = Astro.site!;
+const avail = p.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock';
+const offers = p.variants.length > 1 ? { '@type':'AggregateOffer', priceCurrency:p.currency, lowPrice:p.priceMin, highPrice:p.priceMax, offerCount:p.variants.length, availability:avail, url:p.permalink, offers:p.variants.map(v=>({ '@type':'Offer', name:v.label, price:v.price, priceCurrency:p.currency, availability: v.inStock?'https://schema.org/InStock':'https://schema.org/OutOfStock', url:p.permalink })) } : { '@type':'Offer', price:p.priceMin, priceCurrency:p.currency, availability:avail, url:p.permalink };
+const jsonld = { '@context':'https://schema.org', '@type':'Product', name:p.title, description:p.description.slice(0,500), image: ims.map(i=>new URL(img(i.file)!.largest, site).href), url:new URL(url('work/'+p.slug+'/'), site).href, brand:{ '@type':'Brand', name:'Julia Esdaile Art' }, category:p.categories.join(', '), offers };
+const desc = (p.description.split(/(?<=[.!])\s/)[0] || p.title).slice(0,155);
+---
+<Base title={p.title} description={desc} image={first?.og} jsonld={jsonld}>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={url('gallery/')}>Gallery</a>{cols[0] && <> / <a href={url('gallery/?c='+cols[0].key)}>{cols[0].label}</a></>} / <span aria-current="page">{p.title}</span></nav>
+  <div class="detail">
+    <div>
+      {ims.length ? <button class="main-img" type="button" id="open-lb" aria-label={'Open full-size image viewer for ' + p.title}><Pic file={ims[0].file} alt={altFor(p,0)} eager sizes="(min-width: 900px) 58vw, 92vw" /></button> : <div class="noimg" style="aspect-ratio:1">Image unavailable</div>}
+      {ims.length > 1 && <ul class="thumbs" aria-label="More photos">{ims.map((im,i)=> <li><button type="button" data-i={i} aria-label={'Show photo ' + (i+1) + ' of ' + ims.length} aria-current={i===0?'true':'false'}><Pic file={im.file} alt="" sizes="76px" /></button></li>)}</ul>}
+    </div>
+    <div>
+      <p class="eyebrow">{KIND[p.kind]}</p>
+      <h1>{p.title}</h1>
+      <p style="font-size:1.4rem;font-weight:600;margin:.25rem 0">{priceLabel(p)}{!p.inStock && <span class="sold"> · Sold out</span>}</p>
+      {(p.medium||p.size) && <p class="card-meta" style="font-size:1rem">{[p.medium,p.size].filter(Boolean).join(' · ')}</p>}
+      {p.variants.length > 0 && <table class="variants"><caption class="eyebrow" style="text-align:left">Options</caption><thead><tr><th scope="col">{p.attributes[0]?.name || 'Option'}</th><th scope="col" style="text-align:right">Price</th></tr></thead><tbody>{p.variants.map(v=> <tr><td>{v.label}{!v.inStock && ' (sold out)'}</td><td>{money(v.price)}</td></tr>)}</tbody></table>}
+      <p><a class="btn" style="min-width:12rem" href={p.permalink}>Buy on juliaesdaileart.com</a></p>
+      <p class="card-meta">Checkout, shipping and payment are handled by the existing shop.</p>
+      <div class="desc" set:html={p.descriptionHtml} />
+    </div>
+  </div>
+  {related.length > 0 && <section aria-labelledby="rel" style="margin-top:4rem"><div class="section-head"><h2 id="rel">More from {pool[0]?.label}</h2></div><div class="grid">{related.map(o=> <Card p={o} />)}</div></section>}
+</div>
+<dialog class="lb" id="lb" aria-label={'Image viewer: ' + p.title}>
+  <div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" /></div>
+  <div class="lb-bar"><button type="button" id="lb-prev">Previous</button><span id="lb-pos" aria-live="polite"></span><button type="button" id="lb-next">Next</button><button type="button" id="lb-zoom">Zoom</button><button type="button" id="lb-close">Close</button></div>
+</dialog>
+<script is:inline define:vars={{ srcs: ims.map(i=>img(i.file)!.largest), mids: ims.map(i=>img(i.file)!), alts: ims.map((_,i)=>altFor(p,i)) }}>
+let cur=0; const lb=document.getElementById('lb'), im=document.getElementById('lb-img'), st=document.getElementById('lb-stage'), pos=document.getElementById('lb-pos');
+const main=document.querySelector('#open-lb picture');
+function show(i){ cur=(i+srcs.length)%srcs.length; im.src=srcs[cur]; im.alt=alts[cur]; pos.textContent=(cur+1)+' / '+srcs.length; st.classList.remove('zoom'); }
+function setMain(i){ cur=i; if(!main) return; const m=mids[i]; const s=main.querySelectorAll('source'); s[0].srcset=m.avif; s[1].srcset=m.webp; const g=main.querySelector('img'); g.src=m.src; g.width=m.w; g.height=m.h; g.alt=alts[i]; document.querySelectorAll('.thumbs button').forEach((b,j)=>b.setAttribute('aria-current', String(j===i))); }
+document.getElementById('open-lb')?.addEventListener('click',()=>{ show(cur); lb.showModal(); document.getElementById('lb-close').focus(); });
+document.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click',()=>setMain(+b.dataset.i)));
+document.getElementById('lb-prev').onclick=()=>show(cur-1); document.getElementById('lb-next').onclick=()=>show(cur+1);
+const z=()=>st.classList.toggle('zoom'); document.getElementById('lb-zoom').onclick=z; im.onclick=z;
+document.getElementById('lb-close').onclick=()=>lb.close();
+lb.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') show(cur-1); if(e.key==='ArrowRight') show(cur+1); if(e.key==='Tab'){ const f=[...lb.querySelectorAll('button')]; const a=f[0], z2=f[f.length-1]; if(e.shiftKey&&document.activeElement===a){e.preventDefault();z2.focus();} else if(!e.shiftKey&&document.activeElement===z2){e.preventDefault();a.focus();} } });
+lb.addEventListener('close',()=>{ setMain(cur); document.getElementById('open-lb').focus(); });
+if(srcs.length<2){ document.getElementById('lb-prev').hidden=true; document.getElementById('lb-next').hidden=true; }
+</script>
+</Base>

@@ -1,0 +1,22 @@
+HTTP/1.1 200 OK
+Date: Sun, 13 Dec 2026 23:25:26 GMT
+Server: Apache
+X-Robots-Tag: noindex
+Link: <https://juliaesdaileart.com/wp-json/>; rel="https://api.w.org/"
+X-Content-Type-Options: nosniff
+Access-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages, Link, Cart-Token
+Access-Control-Allow-Headers: Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type, Cart-Token, Nonce
+X-WP-Total: 69
+X-WP-TotalPages: 1
+Allow: GET
+Access-Control-Allow-Methods: OPTIONS, GET, POST, PUT, PATCH, DELETE
+Vary: Origin,Accept-Encoding
+Cache-Control: no-cache, no-store, must-revalidate
+Pragma: no-cache
+Last-Modified: Sat, 12 Dec 2026 04:42:28 GMT
+host-header: c2hhcmVkLmJsdWVob3N0LmNvbQ==
+X-Endurance-Cache-Level: 0
+X-nginx-cache: WordPress
+Transfer-Encoding: chunked
+Content-Type: application/json; charset=UTF-8
+

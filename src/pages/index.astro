@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Pic from '../components/Pic.astro';
+import { all, url, img, COLLECTIONS, visibleImages } from '../lib/data';
+const byId = (id:number) => all.find(p=>p.id===id)!;
+const hero = byId(1789);
+const featured = [1716,1734,1594,444,1633,1117,742,1791].map(byId);
+const tiles = COLLECTIONS.slice(0,7).map(c=>({c, p: all.find(p=>c.test(p) && visibleImages(p).length)!}));
+---
+<Base title="Julia Esdaile Art" description="Original paintings and giclée prints of the California coast by Julia Esdaile: Big Sur landscapes, sunsets, marine life, birds and florals." image={img(visibleImages(hero)[0].file)?.og}>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Watercolor &amp; acrylic artist</p>
+      <h1>Paintings of the California coast</h1>
+      <p class="lede">Waves crashing, pelicans gliding and sea lions sunbathing – original paintings and prints inspired by the coastline Julia sees every day.</p>
+      <p style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.75rem"><a class="btn" href={url('gallery/')}>Explore the gallery</a><a class="btn btn-ghost" href={url('gallery/?c=originals')}>Original paintings</a></p>
+    </div>
+    <div class="hero-art"><Pic file={visibleImages(hero)[0].file} alt={hero.title + ' by Julia Esdaile – original acrylic painting held in front of the coast'} eager sizes="(min-width: 900px) 55vw, 92vw" /></div>
+  </section>
+  <section aria-labelledby="feat">
+    <div class="section-head"><h2 id="feat">Featured work</h2><a href={url('gallery/')}>View all {all.length} pieces →</a></div>
+    <div class="grid">{featured.map(p=> <Card p={p} />)}</div>
+  </section>
+  <section aria-labelledby="cols" style="margin-top:5rem">
+    <div class="section-head"><h2 id="cols">Browse by collection</h2></div>
+    <ul class="coll-tiles">{tiles.map(({c,p})=> <li><a href={url('gallery/?view=collection&c='+c.key)}><Pic file={visibleImages(p)[0].file} alt="" sizes="(min-width: 640px) 240px, 92vw" /><span>{c.label}</span></a></li>)}</ul>
+  </section>
+</div>
+</Base>

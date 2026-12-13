@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import { url } from '../lib/data';
+---
+<Base title="About" description="About Julia Esdaile, a California coast watercolor and acrylic artist inspired by waves, pelicans and sea lions." image={url('img/IMG_9359-1200.webp')}>
+<div class="wrap">
+  <div class="about">
+    <div><Pic file="Image2216" alt="Julia Esdaile" eager sizes="(min-width:900px) 45vw, 92vw" /></div>
+    <div class="prose">
+      <p class="eyebrow">About</p>
+      <h1>About me</h1>
+      <p>Hi, my name is Julia. I am lucky enough to live in an area that I truly believe is one of the most beautiful locations I have ever been to. Waves crashing, pelicans gliding and sea lions sunbathing are all sights I see on a daily basis. I love to walk and run the coastal paths, to paddleboard out onto the ocean and watch the ripples and light play across the surface. I get so much inspiration from this beautiful world.</p>
+      <p>I show my love and respect for this land through my art, with my paintbrush. I love to combine elements of what is around me, in a way they would often not be found, however close geographically they are. My goal is to convey the beauty that surrounds us, to appreciate what we are lucky enough to have.</p>
+      <p>I like to paint subjects in a way that I feel shows their nature, to show respect for each creature, and hi-light their beauty and grace. I combine elements often within a frame, like a secret window, into another world or universe, which I hope the observer can appreciate.</p>
+      <p><a class="btn" href={url('gallery/')}>See the work</a></p>
+    </div>
+  </div>
+</div>
+</Base>
