@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import Pic from '../../components/Pic.astro';
+import BuyBox from '../../components/BuyBox.astro';
 import { all, url, img, money, priceLabel, KIND, altFor, visibleImages, collectionsOf, type Product } from '../../lib/data';
 export function getStaticPaths(){ return all.map(p=>({ params:{ slug:p.slug }, props:{ p } })); }
 const { p } = Astro.props as { p: Product };
@@ -30,14 +31,12 @@ const desc = (p.description.split(/(?<=[.!])\s/)[0] || p.title).slice(0,155);
       {ims.length ? <button class="main-img" type="button" id="open-lb" aria-label={'Open full-size image viewer for ' + p.title}><Pic file={ims[0].file} alt={altFor(p,0)} eager sizes="(min-width: 900px) 58vw, 92vw" /></button> : <div class="noimg" style="aspect-ratio:1">Image unavailable</div>}
       {ims.length > 1 && <ul class="thumbs" aria-label="More photos">{ims.map((im,i)=> <li><button type="button" data-i={i} aria-label={'Show photo ' + (i+1) + ' of ' + ims.length} aria-current={i===0?'true':'false'}><Pic file={im.file} alt="" sizes="76px" /></button></li>)}</ul>}
     </div>
-    <div>
+    <div class="detail-info">
       <p class="eyebrow">{KIND[p.kind]}</p>
       <h1>{p.title}</h1>
-      <p style="font-size:1.4rem;font-weight:600;margin:.25rem 0">{priceLabel(p)}{!p.inStock && <span class="sold"> · Sold out</span>}</p>
+      {!p.inStock && <p class="sold">Sold out</p>}
       {(p.medium||p.size) && <p class="card-meta" style="font-size:1rem">{[p.medium,p.size].filter(Boolean).join(' · ')}</p>}
-      {p.variants.length > 0 && <table class="variants"><caption class="eyebrow" style="text-align:left">Options</caption><thead><tr><th scope="col">{p.attributes[0]?.name || 'Option'}</th><th scope="col" style="text-align:right">Price</th></tr></thead><tbody>{p.variants.map(v=> <tr><td>{v.label}{!v.inStock && ' (sold out)'}</td><td>{money(v.price)}</td></tr>)}</tbody></table>}
-      <p><a class="btn" style="min-width:12rem" href={p.permalink}>Buy on juliaesdaileart.com</a></p>
-      <p class="card-meta">Checkout, shipping and payment are handled by the existing shop.</p>
+      <BuyBox p={p} />
       <div class="desc" set:html={p.descriptionHtml} />
     </div>
   </div>

@@ -3,6 +3,7 @@ import '@fontsource-variable/fraunces';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { url } from '../lib/data';
+import CartUI from '../components/CartUI.astro';
 const { title, description, image, jsonld, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -38,6 +39,7 @@ const here = Astro.url.pathname;
 <header class="site-header">
   <a class="brand" href={url('')}>Julia Esdaile <span>Art</span></a>
   <nav aria-label="Main"><ul>{nav.map(([h, l]) => <li><a href={url(h)} aria-current={here === url(h) ? 'page' : undefined}>{l}</a></li>)}</ul></nav>
+  <button type="button" class="cart-btn" data-cart-open aria-label="Cart, 0 items" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.5" fill="currentColor"/><circle cx="17.5" cy="20" r="1.5" fill="currentColor"/></svg><span class="cart-count" data-cart-count hidden>0</span></button>
 </header>
 <main id="main"><slot /></main>
 <footer class="site-footer">
@@ -46,5 +48,6 @@ const here = Astro.url.pathname;
   <p><a href="mailto:julia@juliaesdaileart.com">julia@juliaesdaileart.com</a> · <a href="https://juliaesdaileart.com/cart/">Cart &amp; checkout on juliaesdaileart.com</a></p>
   <p class="fine">Preview rebuild. Purchases are completed on the existing juliaesdaileart.com shop.</p>
 </footer>
+<CartUI />
 </body>
 </html>

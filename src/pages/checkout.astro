@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/data';
+---
+<Base title="Checkout handoff" description="Move your cart to Julia Esdaile Art's shop to complete checkout." noindex>
+<div class="wrap prose">
+  <p class="eyebrow">Checkout</p>
+  <h1>Send your cart to Julia's shop</h1>
+  <div id="handoff">
+    <p>Loading your cart…</p>
+  </div>
+  <noscript><p>Checkout needs JavaScript to read your cart. You can also buy directly on <a href="https://juliaesdaileart.com/">juliaesdaileart.com</a>.</p></noscript>
+</div>
+<script is:inline define:vars={{ base: url('') }}>
+function initHandoff(){
+  var C = window.JEACart; root=document.getElementById('handoff');
+  var STATE='jea-handoff-v1';
+  var items=C.items();
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function key(i){ return i.pid+':'+(i.vid||0); }
+  function loadState(){ try{ return JSON.parse(sessionStorage.getItem(STATE)||'{}'); }catch(e){ return {}; } }
+  function draw(){
+    if(!items.length){ root.innerHTML='<p>Your cart is empty.</p><p><a class="btn btn-secondary btn-lg" href="'+base+'gallery/">Browse the gallery</a></p>'; return; }
+    if(items.length===1){ location.replace(C.url(items[0],'checkout')); return; }
+    var st=loadState();
+    var h='<p>Julia\'s shop adds one item per visit, so each item is sent separately. Add each item below (each link opens the shop\'s cart with that item added), then continue to the shop checkout.</p><ol class="handoff-list">';
+    items.forEach(function(i, n){
+      var p=C.catalog[i.pid], o=p.options.find(function(x){ return (x.vid||null)===(i.vid||null); })||p.options[0];
+      var done = st[key(i)];
+      h+='<li class="handoff-item'+(done?' is-sent':'')+'">'+(p.thumb?'<span class="ci-thumb"><img src="'+base+p.thumb.src+'" alt="" width="'+p.thumb.w+'" height="'+p.thumb.h+'"></span>':'')+
+        '<div><p class="ci-title">'+esc(p.title)+'</p>'+(o.label?'<p class="ci-variant">'+esc(o.label)+'</p>':'')+'<p class="ci-variant">Quantity '+i.qty+' · '+C.money(o.price*i.qty)+'</p>'+
+        '<p class="sent-note"'+(done?'':' hidden')+'><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Sent to shop cart</p></div>'+
+        '<a class="btn '+(done?'btn-secondary':'btn-primary')+' btn-lg" data-send="'+key(i)+'" href="'+C.url(i,'cart')+'">'+(done?'Send again':'Add item '+(n+1)+' to shop cart')+'</a></li>';
+    });
+    h+='</ol><p class="handoff-actions"><a class="btn btn-primary btn-lg" href="https://juliaesdaileart.com/checkout/">Continue to shop checkout</a> <a class="btn btn-secondary btn-lg" href="https://juliaesdaileart.com/cart/">Review shop cart</a></p>';
+    root.innerHTML=h;
+  }
+  root.addEventListener('click', function(e){ var a=e.target.closest('[data-send]'); if(!a) return; var st=loadState(); st[a.getAttribute('data-send')]=1; try{ sessionStorage.setItem(STATE, JSON.stringify(st)); }catch(x){} });
+  window.addEventListener('pageshow', draw);
+  draw();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHandoff); else initHandoff();
+</script>
+</Base>

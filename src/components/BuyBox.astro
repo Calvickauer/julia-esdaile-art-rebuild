@@ -1,0 +1,93 @@
+---
+import catalog from '../data/cart-catalog.json';
+import { money, type Product } from '../lib/data';
+const { p } = Astro.props as { p: Product };
+const c = (catalog as Record<string, any>)[String(p.id)];
+const opts = c.options as any[];
+const multi = opts.length > 1;
+const attrName = p.attributes[0]?.name || 'Option';
+const info: string[] = [];
+const d = p.description;
+if (/This piece comes with free shipping!/i.test(d)) info.push('This piece comes with free shipping!');
+else if (/This item has free shipping!/i.test(d)) info.push('This item has free shipping!');
+const m = d.match(/Items will be shipped within 5-6 business days of the order being placed/i);
+if (m) info.push('Items will be shipped within 5-6 business days of the order being placed.');
+if (/All pieces can be shipped internationally!/i.test(d)) info.push('All pieces can be shipped internationally! There will be additional fees – please email me at julia@juliaesdaileart.com for a shipping estimate prior to purchasing.');
+else if (/not available for international purchase via my website/i.test(d)) info.push('This item is not available for international purchase via my website, however I do ship internationally! Please contact me at julia@juliaesdaileart.com to purchase as shipping costs will be added to the item.');
+else if (/For international shipping please contact me/i.test(d)) info.push('For international shipping please contact me at julia@juliaesdaileart.com to calculate shipping costs prior to purchase.');
+const first = opts[0];
+---
+<section class="buybox" id="buybox" aria-labelledby="buybox-h" data-pid={p.id}>
+  <h2 id="buybox-h" class="sr-only">Purchase options</h2>
+  <div class="bb-top">
+    {c.oneOfAKind && <p class="badge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="currentColor"/></svg> Original · One of a kind</p>}
+    <p class="bb-price" id="bb-price" aria-live="polite">{multi ? 'From ' + money(first.price) : money(first.price)}</p>
+  </div>
+  {multi && (
+    <fieldset class="opts" id="bb-opts">
+      <legend>{attrName}</legend>
+      {opts.map((o: any, k: number) => (
+        <label class={'opt' + (o.inStock ? '' : ' is-disabled')}>
+          <input type="radio" name="bb-opt" value={k} disabled={!o.inStock} />
+          <span class="opt-label">{o.label}</span>
+          <span class="opt-price">{money(o.price)}{!o.inStock && ' · Sold out'}</span>
+        </label>
+      ))}
+    </fieldset>
+  )}
+  <div class="bb-qty">
+    <span id="bb-qty-label" class="bb-label">Quantity</span>
+    {c.oneOfAKind ? (
+      <p class="bb-one">1 <span class="fine">(one of a kind – only one available)</span></p>
+    ) : (
+      <div class="stepper" role="group" aria-labelledby="bb-qty-label">
+        <button type="button" id="bb-dec" aria-label="Decrease quantity" disabled>−</button>
+        <output id="bb-qty" aria-live="off">1</output>
+        <button type="button" id="bb-inc" aria-label="Increase quantity">+</button>
+      </div>
+    )}
+  </div>
+  <button type="button" class="btn btn-primary btn-lg btn-block" id="bb-add"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17.5" cy="20" r="1.4" fill="currentColor"/></svg> Add to cart</button>
+  <button type="button" class="btn btn-secondary btn-lg btn-block" id="bb-buynow">Buy now</button>
+  <p class="bb-msg" id="bb-msg" role="status"></p>
+  {info.length > 0 && <ul class="bb-info">{info.map((t) => <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 8v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>{t}</span></li>)}</ul>}
+  <p class="fine">Payment and shipping are completed on Julia's existing shop, <a href={p.permalink}>juliaesdaileart.com</a>.</p>
+</section>
+<div class="mobile-bar" id="mobile-bar" hidden>
+  <span class="mb-price" id="mb-price">{multi ? 'From ' + money(first.price) : money(first.price)}</span>
+  <button type="button" class="btn btn-primary btn-lg" id="mb-add">Add to cart</button>
+</div>
+<script is:inline define:vars={{ pid: p.id }}>
+function initBuyBox(){
+  var C = window.JEACart; if(!C) return;
+  var p = C.catalog[pid], box=document.getElementById('buybox');
+  var sel = p.options.length===1 ? 0 : null, qty=1;
+  var priceEl=document.getElementById('bb-price'), mbPrice=document.getElementById('mb-price'), msg=document.getElementById('bb-msg');
+  var qEl=document.getElementById('bb-qty'), dec=document.getElementById('bb-dec'), inc=document.getElementById('bb-inc');
+  function money(n){ return C.money(n); }
+  function refresh(){
+    var t = sel==null ? 'From '+money(Math.min.apply(null,p.options.map(function(o){return o.price;}))) : money(p.options[sel].price*qty);
+    priceEl.textContent=t; mbPrice.textContent=t;
+    if(qEl){ qEl.textContent=qty; var mx= sel==null ? 99 : C.maxFor(pid, p.options[sel].vid, p.options[sel].val); dec.disabled = qty<=1; inc.disabled = qty>=mx; }
+  }
+  box.querySelectorAll('input[name=bb-opt]').forEach(function(r){ r.addEventListener('change', function(){ sel=Number(r.value); qty=1; msg.textContent=''; refresh(); }); });
+  if(dec) dec.addEventListener('click', function(){ qty=Math.max(1, qty-1); refresh(); });
+  if(inc) inc.addEventListener('click', function(){ qty=qty+1; refresh(); });
+  function needChoice(){ if(sel!=null) return false; msg.textContent='Please choose an option first.'; var f=box.querySelector('input[name=bb-opt]:not([disabled])'); if(f) f.focus(); var fs=document.getElementById('bb-opts'); if(fs){ fs.classList.add('needs'); fs.scrollIntoView({ block:'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto':'smooth' }); } return true; }
+  function addCurrent(){ if(needChoice()) return; C.add(pid, p.options[sel].vid, qty, p.options[sel].val); }
+  document.getElementById('bb-add').addEventListener('click', addCurrent);
+  document.getElementById('mb-add').addEventListener('click', function(){ if(sel==null){ needChoice(); return; } addCurrent(); });
+  document.getElementById('bb-buynow').addEventListener('click', function(){
+    if(needChoice()) return;
+    var o=p.options[sel];
+    location.href = C.url({ pid:Number(pid), vid:o.vid, val:o.val, qty:qty }, 'checkout');
+  });
+  // mobile sticky bar visible when buy box is off screen
+  var bar=document.getElementById('mobile-bar');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ var e=es[0]; var show = !e.isIntersecting && e.boundingClientRect.top < 0 && matchMedia('(max-width: 899px)').matches; bar.hidden = !show; document.body.classList.toggle('has-mobile-bar', show); }, { threshold: 0 }).observe(box);
+  }
+  refresh();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBuyBox); else initBuyBox();
+</script>

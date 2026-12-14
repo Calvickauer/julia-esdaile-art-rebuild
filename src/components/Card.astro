@@ -1,9 +1,11 @@
 ---
 import Pic from './Pic.astro';
 import { url, priceLabel, KIND, altFor, visibleImages, collectionsOf, type Product } from '../lib/data';
+import catalog from '../data/cart-catalog.json';
 const { p, eager = false } = Astro.props as { p: Product; eager?: boolean };
 const im = visibleImages(p)[0];
 const cols = collectionsOf(p).map((c) => c.key).join(' ');
+const multi = ((catalog as Record<string, any>)[String(p.id)]?.options?.length || 1) > 1;
 const meta = [p.medium || KIND[p.kind], p.size].filter(Boolean).join(' · ');
 ---
 <article class="card" data-c={cols} data-price={p.priceMin} data-rank={p.newestRank} data-id={p.id}>
@@ -16,7 +18,7 @@ const meta = [p.medium || KIND[p.kind], p.size].filter(Boolean).join(' · ');
     <p class="card-price">{priceLabel(p)}{!p.inStock && <span class="sold"> · Sold out</span>}</p>
     <div class="card-actions">
       <a class="btn btn-ghost" href={url('work/' + p.slug + '/')} aria-label={'View ' + p.title}>View</a>
-      <a class="btn" href={p.permalink} aria-label={'Buy ' + p.title + ' on the Julia Esdaile Art shop'}>Buy</a>
+      <button type="button" class="btn btn-primary card-add" data-quick-add={p.id} aria-label={'Add ' + p.title + ' to cart' + (multi ? ' (choose an option)' : '')}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>{multi ? 'Add…' : 'Add'}</button>
     </div>
   </div>
 </article>
