@@ -121,10 +121,36 @@ const here = Astro.url.pathname;
     var cards = [].slice.call(g.children);
     // Clear pins before measuring so no implicit tracks or stale placement remain.
     for (var q = 0; q < cards.length; q++) { var cq = cards[q]; cq.style.gridColumnStart = ''; cq.style.gridRowStart = ''; cq.style.gridRowEnd = ''; }
-    var cols = colCount(g);
+    var cssCols = colCount(g);
     var vis = [];
     for (var v = 0; v < cards.length; v++) if (!cards[v].hidden) vis.push(cards[v]);
-    var key = cols + ':' + vis.map(function(c){ return c.dataset.id || c.dataset.slug || Array.prototype.indexOf.call(g.children, c) + '#' + (c.textContent || '').slice(0, 24); }).join(',');
+    // QA r6 L2: small filtered sets in the gallery (at most 20 cards) may use fewer, wider columns (at most ceil(n/2), at least CSS columns - 1).
+    // Measure the cards at each candidate count and keep the count with the smallest bottom spread,
+    // preferring more columns when spreads are within 40px. Larger sets keep the CSS column count.
+    var cols = cssCols;
+    var setKey = cssCols + '@' + g.clientWidth + ':' + vis.map(function(c){ return c.dataset.id || Array.prototype.indexOf.call(g.children, c); }).join(',');
+    if (g.id === 'view-all' && cssCols > 1 && vis.length > 1 && vis.length <= 20) {
+      if (g.__setKey === setKey && g.__chosen) cols = Math.min(cssCols, g.__chosen);
+      else {
+        var maxC = Math.max(1, Math.min(cssCols, Math.ceil(vis.length / 2)));
+        // Never drop more than one column below the CSS count, so cards don't become oversized.
+        var minC = Math.max(Math.min(2, maxC), Math.min(maxC, cssCols - 1));
+        var bestC = maxC, bestS = Infinity;
+        for (var kc = maxC; kc >= minC; kc--) {
+          if (kc < cssCols) g.style.gridTemplateColumns = 'repeat(' + kc + ', minmax(0, 1fr))'; else g.style.gridTemplateColumns = '';
+          assign(vis, kc, gap);
+          var ce = []; for (var z = 0; z < kc; z++) ce.push(0);
+          for (var y = 0; y < vis.length; y++) ce[vis[y].__col] += vis[y].getBoundingClientRect().height + gap;
+          var sp = spreadOf(ce);
+          if (sp < bestS - 40) { bestS = sp; bestC = kc; }
+        }
+        cols = bestC; g.__chosen = bestC; g.__setKey = setKey; g.__key = null;
+      }
+    }
+    if (cols < cssCols) g.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(0, 1fr))'; else g.style.gridTemplateColumns = '';
+    // QA r6 L3: include the container width, so a resize that keeps the same column count (e.g. 900 -> 820)
+    // still re-runs the full balance pass, while a font swap (width unchanged) keeps assignments stable.
+    var key = cols + '@' + g.clientWidth + ':' + vis.map(function(c){ return c.dataset.id || c.dataset.slug || Array.prototype.indexOf.call(g.children, c) + '#' + (c.textContent || '').slice(0, 24); }).join(',');
     if (g.__key !== key) {
       assign(vis, cols, gap);
       g.__key = key;

@@ -216,8 +216,8 @@ function initCk(){
   }
   function mark(el, msg){
     var f = el.closest('[data-field]'), err = f.querySelector('.ck-err');
-    if(msg){ err.querySelector('span').textContent = msg; err.hidden = false; el.setAttribute('aria-invalid','true'); f.classList.add('is-invalid'); }
-    else { err.hidden = true; el.removeAttribute('aria-invalid'); f.classList.remove('is-invalid'); }
+    if(msg){ if(err.querySelector('span').textContent !== msg) err.querySelector('span').textContent = msg; err.classList.add('is-shown'); el.setAttribute('aria-invalid','true'); f.classList.add('is-invalid'); }
+    else { err.classList.remove('is-shown'); err.querySelector('span').textContent = ''; el.removeAttribute('aria-invalid'); f.classList.remove('is-invalid'); }
     return !msg;
   }
   var form = $('ck-form');
@@ -295,7 +295,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 .ck input:focus-visible,.ck select:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
 .ck-field.is-invalid input{border:2px solid #7a4a00;background:#fff8ec}
 .ck-err{display:flex;gap:.45rem;align-items:flex-start;margin:.4rem 0 0;padding:.4rem .6rem;border-left:4px solid #7a4a00;background:#fbf0d9;color:#1d2a30;font-size:.92rem;font-weight:600;border-radius:0 6px 6px 0}
-.ck-err[hidden]{display:none}
+.ck-err:not(.is-shown){position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .ck-err svg{flex:none;margin-top:.1rem;color:#7a4a00}
 .ck-row2{display:grid;gap:0 .8rem}.ck-row3{display:grid;gap:0 .8rem;grid-template-columns:1fr 1fr}.ck-row3>.ck-field:first-child{grid-column:1/-1}
 .ck-addapt{margin:-.4rem 0 .6rem;display:inline-flex;align-items:center}

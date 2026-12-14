@@ -334,3 +334,15 @@ body.co-bar-on .toast{bottom:5.5rem}
 /* Cart drawer: link to the current shop handoff (draft note replacement) */
 .drawer-foot .drawer-shop{margin:-.35rem 0 -.35rem;font-size:.85rem}
 .drawer-shop a{display:inline-flex;align-items:center;min-height:48px;padding:.3rem 0;color:#173538;text-decoration:underline;text-underline-offset:3px}
+/* QA r6 M1: keep keyboard focus clear of the handoff's fixed Continue bar (bar is 69px tall; 88px leaves a margin).
+   The class is set on <html> only while the bar is shown, and the >=900px rule below removes it where the bar is hidden. */
+html.co-bar-on{scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+body.co-bar-on{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+@media(min-width:900px){html.co-bar-on{scroll-padding-bottom:auto}}
+/* QA r6 L6: 48px target for email links in the handoff's Good to know sections */
+.co-more-body a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:48px;padding:0 .15rem}
+/* QA r6 L5: header targets at least 48px tall; negative margins keep the header the same height */
+.skip{padding-block:.85rem}
+.site-header .brand{display:inline-flex;align-items:center;min-height:48px;margin-block:-5px}
+.site-header nav a{display:inline-flex;align-items:center;min-height:48px;margin-block:-3px}
+@media(min-width:900px){body.co-bar-on{padding-bottom:0}}

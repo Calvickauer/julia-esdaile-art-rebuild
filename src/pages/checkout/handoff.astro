@@ -62,7 +62,7 @@ function initHandoff(){
   function build(){
     items = C.items();
     sig = items.map(function(i){ return key(i)+'x'+i.qty; }).join('|');
-    document.body.classList.remove('co-bar-on'); var lede=document.querySelector('.co-lede'); if(lede) lede.hidden=!(items.length>1);
+    document.body.classList.remove('co-bar-on'); document.documentElement.classList.remove('co-bar-on'); var lede=document.querySelector('.co-lede'); if(lede) lede.hidden=!(items.length>1);
     if(!items.length){
       root.innerHTML = '<div class="co-empty"><p class="co-empty-t">Your cart is empty.</p><p><a class="btn btn-secondary btn-lg" href="'+base+'gallery/">Browse the gallery</a></p></div>';
       return;
@@ -93,7 +93,7 @@ function initHandoff(){
       '<p class="co-fine">Payment and shipping are completed on Julia\'s existing shop, juliaesdaileart.com.</p></div></aside></div>';
     h += '<div class="co-bar" id="co-bar"><p class="co-bar-t" id="co-bar-t" aria-hidden="true"></p><a class="btn btn-primary btn-lg" href="'+SHOP+'checkout/" target="_blank" rel="noopener">Continue to checkout'+OUT+NEWTAB+'</a></div>';
     root.innerHTML = h;
-    document.body.classList.add('co-bar-on');
+    document.body.classList.add('co-bar-on'); document.documentElement.classList.add('co-bar-on');
     update();
   }
 
