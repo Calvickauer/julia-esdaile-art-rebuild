@@ -69,11 +69,23 @@ const here = Astro.url.pathname;
     g.classList.add('masonry');
     g.style.gridAutoRows = UNIT + 'px';
     var cards = [].slice.call(g.children);
+    // Pin each visible card to its column in DOM order (left to right), so a later re-measure
+    // (font swap, lazy images) can only move cards vertically within their column, never across columns.
+    var cols = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+    var vi = 0, colEnd = [];
+    for (var k = 0; k < cols; k++) colEnd.push(1);
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i];
-      if (c.hidden) { c.style.gridRowEnd = ''; continue; }
+      if (c.hidden) { c.style.gridRowEnd = ''; c.style.gridRowStart = ''; c.style.gridColumnStart = ''; continue; }
+      var col = vi % cols; vi++;
+      c.style.gridColumnStart = String(col + 1);
       var h = c.getBoundingClientRect().height;
-      c.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil((h + gap) / UNIT - 0.01));
+      var span = Math.max(1, Math.ceil((h + gap) / UNIT - 0.01));
+      // Place explicitly under the previous card in this column (auto-placement would not move back
+      // above its cursor for items with a definite column, which left holes).
+      c.style.gridRowStart = String(colEnd[col]);
+      c.style.gridRowEnd = 'span ' + span;
+      colEnd[col] += span;
     }
   }
   function all(){ grids.forEach(layout); }

@@ -70,7 +70,7 @@ function initBuyBox(){
     var t, sub='';
     if(sel==null){ t='From '+money(Math.min.apply(null,p.options.map(function(o){return o.price;}))); }
     else { var u=p.options[sel].price; t=money(u*qty); if(qty>1) sub=money(u)+' each'; }
-    priceEl.innerHTML = esc2(t) + (sub ? ' <span class="bb-total">total</span> &nbsp;· <span class="bb-unit">'+esc2(sub)+'</span>' : '');
+    priceEl.innerHTML = esc2(t) + (sub ? ' <span class="bb-total">total</span>&nbsp;· <span class="bb-unit">'+esc2(sub)+'</span>' : '');
     mbPrice.innerHTML = esc2(t) + (sub ? ' <span class="bb-total">total</span>' : '');
     if(qEl){ qEl.textContent=qty; var mx= sel==null ? 99 : C.maxFor(pid, p.options[sel].vid, p.options[sel].val); dec.disabled = qty<=1; inc.disabled = qty>=mx; }
   }
