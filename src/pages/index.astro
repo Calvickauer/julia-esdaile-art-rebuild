@@ -6,18 +6,40 @@ import { all, url, img, COLLECTIONS, visibleImages } from '../lib/data';
 const byId = (id:number) => all.find(p=>p.id===id)!;
 const hero = byId(1789);
 const featured = [1716,1734,1594,444,1633,1117,742,1791].map(byId);
+const portrait = img('IMG_3893')!;
 const tiles = COLLECTIONS.slice(0,7).map(c=>({c, p: all.find(p=>c.test(p) && visibleImages(p).length)!}));
 ---
 <Base title="Julia Esdaile Art" description="Original paintings and giclée prints of the California coast by Julia Esdaile: Big Sur landscapes, sunsets, marine life, birds and florals." image={img(visibleImages(hero)[0].file)?.og}>
 <div class="wrap">
-  <section class="hero">
-    <div>
-      <p class="eyebrow">Watercolor &amp; acrylic artist</p>
-      <h1>Paintings of the California coast</h1>
-      <p class="lede">Waves crashing, pelicans gliding and sea lions sunbathing – original paintings and prints inspired by the coastline Julia sees every day.</p>
-      <p style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.75rem"><a class="btn" href={url('gallery/')}>Explore the gallery</a><a class="btn btn-ghost" href={url('gallery/?c=originals')}>Original paintings</a></p>
+  <section class="intro" aria-labelledby="intro-h">
+    <div class="intro-portrait">
+      <div class="tilt tilt-portrait" data-tilt>
+        <div class="tilt-inner" data-parallax>
+          <picture>
+            <source type="image/avif" srcset={portrait.avif} sizes="(min-width: 900px) 300px, 60vw" />
+            <source type="image/webp" srcset={portrait.webp} sizes="(min-width: 900px) 300px, 60vw" />
+            <img src={portrait.src} alt="Julia Esdaile in her studio" width={portrait.w} height={portrait.h} loading="eager" fetchpriority="high" decoding="async" />
+          </picture>
+          <span class="sheen" aria-hidden="true"></span>
+        </div>
+      </div>
     </div>
-    <div class="hero-art"><Pic file={visibleImages(hero)[0].file} alt={hero.title + ' by Julia Esdaile – original acrylic painting held in front of the coast'} eager sizes="(min-width: 900px) 55vw, 92vw" /></div>
+    <p class="eyebrow intro-eyebrow">Julia Esdaile Art</p>
+    <h1 id="intro-h" class="intro-title">Watercolor and Acrylic Artist</h1>
+    <div class="intro-cards">
+      <article class="fcard reveal" data-reveal>
+        <a class="fcard-link tilt" data-tilt href={url('gallery/')}>
+          <span class="fcard-media"><Pic file="IMG_4403" alt="" sizes="(min-width: 700px) 40vw, 88vw" /><span class="sheen" aria-hidden="true"></span></span>
+          <span class="fcard-body"><span class="fcard-kicker">Prints, originals, cards &amp; stickers</span><span class="fcard-title">Store</span><span class="fcard-cta">Browse the gallery <span aria-hidden="true">→</span></span></span>
+        </a>
+      </article>
+      <article class="fcard reveal" data-reveal>
+        <a class="fcard-link tilt" data-tilt href={url('about/')}>
+          <span class="fcard-media"><Pic file="03A88261" alt="" sizes="(min-width: 700px) 40vw, 88vw" /><span class="sheen" aria-hidden="true"></span></span>
+          <span class="fcard-body"><span class="fcard-kicker">The artist behind the paintings</span><span class="fcard-title">About Me</span><span class="fcard-cta">Read Julia's story <span aria-hidden="true">→</span></span></span>
+        </a>
+      </article>
+    </div>
   </section>
   <section aria-labelledby="feat">
     <div class="section-head"><h2 id="feat">Featured work</h2><a href={url('gallery/')}>View all {all.length} pieces →</a></div>
@@ -28,4 +50,52 @@ const tiles = COLLECTIONS.slice(0,7).map(c=>({c, p: all.find(p=>c.test(p) && vis
     <ul class="coll-tiles">{tiles.map(({c,p})=> <li><a href={url('gallery/?view=collection&c='+c.key)}><Pic file={visibleImages(p)[0].file} alt="" sizes="(min-width: 640px) 240px, 92vw" /><span>{c.label}</span></a></li>)}</ul>
   </section>
 </div>
+<script is:inline>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var fine = matchMedia('(hover: hover) and (pointer: fine)');
+  // reveal on enter; content is visible unless JS marks it pending
+  var items = [].slice.call(document.querySelectorAll('[data-reveal]'));
+  if ('IntersectionObserver' in window && !reduce.matches) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.remove('is-pending'); e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+    items.forEach(function(el){ if (el.getBoundingClientRect().top > innerHeight * 0.9) el.classList.add('is-pending'); io.observe(el); });
+  }
+  // tilt + sheen + subtle parallax (transform/opacity only, rAF)
+  var tilts = [].slice.call(document.querySelectorAll('[data-tilt]'));
+  var enabled = function(){ return fine.matches && !reduce.matches; };
+  tilts.forEach(function(el){
+    var raf = 0, px = 0.5, py = 0.5, active = false;
+    function apply(){
+      raf = 0;
+      var rx = (0.5 - py) * 12, ry = (px - 0.5) * 12; // max ±6deg
+      el.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateZ(0)';
+      el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+      el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+    }
+    el.addEventListener('pointermove', function(e){
+      if (!enabled() || e.pointerType === 'touch') return;
+      var r = el.getBoundingClientRect();
+      px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      if (!active) { active = true; el.classList.add('is-tilting'); }
+      if (!raf) raf = requestAnimationFrame(apply);
+    });
+    el.addEventListener('pointerleave', function(){
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      active = false; el.classList.remove('is-tilting');
+      el.style.transform = '';
+    });
+  });
+  var par = [].slice.call(document.querySelectorAll('[data-parallax]'));
+  var praf = 0;
+  function parallax(){
+    praf = 0;
+    if (!enabled()) { par.forEach(function(el){ el.style.transform = ''; }); return; }
+    var y = window.scrollY || 0;
+    par.forEach(function(el){ el.style.transform = 'translate3d(0,' + Math.max(-18, Math.min(18, y * 0.06)).toFixed(1) + 'px,0)'; });
+  }
+  window.addEventListener('scroll', function(){ if (!praf) praf = requestAnimationFrame(parallax); }, { passive: true });
+  reduce.addEventListener && reduce.addEventListener('change', parallax);
+})();
+</script>
 </Base>

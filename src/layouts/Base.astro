@@ -2,6 +2,8 @@
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
+import frauncesUrl from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import { url } from '../lib/data';
 import CartUI from '../components/CartUI.astro';
 const { title, description, image, jsonld, noindex = false } = Astro.props;
@@ -16,6 +18,8 @@ const here = Astro.url.pathname;
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{full}</title>
 <meta name="description" content={description} />
