@@ -194,5 +194,5 @@ body.has-mobile-bar{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 a.ci-title{display:inline-flex;align-items:center;min-height:44px;padding:.35rem 0}
 .lb-bar button{min-height:48px}
 .bb-price .bb-total{font-family:var(--sans);font-size:1rem;font-weight:500;color:#3b4a50;margin-left:.3rem}
-.bb-price .bb-unit{display:block;font-family:var(--sans);font-size:1rem;font-weight:500;color:#3b4a50;margin-top:.15rem}
+.bb-price .bb-unit{display:inline-block;white-space:nowrap;font-family:var(--sans);font-size:1rem;font-weight:500;color:#3b4a50;margin-top:.15rem}
 .mb-price .bb-total{font-family:var(--sans);font-size:.9rem;font-weight:500;color:#3b4a50;margin-left:.25rem}
