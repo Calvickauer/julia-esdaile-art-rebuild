@@ -44,7 +44,7 @@ const desc = (p.description.split(/(?<=[.!])\s/)[0] || p.title).slice(0,155);
   {related.length > 0 && <section aria-labelledby="rel" style="margin-top:4rem" data-rel-collection={relCol.key}><div class="section-head"><h2 id="rel">More from {relCol.label}</h2></div><div class="grid">{related.map(o=> <Card p={o} />)}</div></section>}
 </div>
 <dialog class="lb" id="lb" aria-label={'Image viewer: ' + p.title}>
-  <div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" /></div>
+  <div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" width={ims[0] ? img(ims[0].file)!.w : undefined} height={ims[0] ? img(ims[0].file)!.h : undefined} /></div>
   <div class="lb-bar"><button type="button" id="lb-prev">Previous</button><span id="lb-pos" aria-live="polite"></span><button type="button" id="lb-next">Next</button><button type="button" id="lb-zoom" aria-pressed="false">Zoom</button><button type="button" id="lb-close">Close</button></div>
 </dialog>
 <script is:inline define:vars={{ srcs: ims.map(i=>img(i.file)!.largest), mids: ims.map(i=>img(i.file)!), alts: ims.map((_,i)=>altFor(p,i)) }}>
@@ -56,7 +56,10 @@ function placeholder(i){ // already-loaded image for photo i (main image if it s
   const g=main&&main.querySelector('img'); if(g && i===mainIdx && g.currentSrc) return g.currentSrc;
   const t=document.querySelectorAll('.thumbs img')[i]; if(t && t.complete && t.naturalWidth) return t.currentSrc;
   if(g && i===mainIdx) return g.src; return mids[i].src; }
-function show(i){ cur=(i+srcs.length)%srcs.length; im.alt=alts[cur]; pos.textContent=(cur+1)+' / '+srcs.length; setZoom(false);
+function sizeBox(i){ // known dimensions of the largest generated file for photo i
+  const m=mids[i]; const mm=String(srcs[i]).match(/-(\d+)\.webp/); const lw=mm?+mm[1]:m.w; const lh=Math.round(m.h*lw/m.w);
+  im.style.setProperty('--lw', lw); im.style.setProperty('--lh', lh); im.width=lw; im.height=lh; }
+function show(i){ cur=(i+srcs.length)%srcs.length; sizeBox(cur); im.alt=alts[cur]; pos.textContent=(cur+1)+' / '+srcs.length; setZoom(false);
   const want=cur;
   im.src = placeholder(want) || srcs[want];
   const big=new Image(); big.onload=()=>{ if(cur===want && im.getAttribute('src')!==srcs[want]) im.src=srcs[want]; }; big.src=srcs[want]; }

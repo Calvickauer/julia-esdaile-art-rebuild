@@ -68,8 +68,11 @@ dialog.lb{border:0;padding:0;background:#11181b;color:#fff;max-width:100vw;max-h
 dialog.lb[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
 dialog.lb::backdrop{background:rgba(10,15,17,.92)}
 .lb-stage{min-height:0;display:flex;overflow:auto;overscroll-behavior:contain}
-.lb-stage img{margin:auto;max-height:100%;max-width:100%;object-fit:contain;cursor:zoom-in}
-.lb-stage.zoom img{max-height:none;max-width:none;cursor:zoom-out}
+/* N1: the viewer image is sized from its known final dimensions (--lw x --lh = the largest generated file),
+   so a small placeholder is drawn in exactly the box the full-size file will occupy. */
+.lb-stage{container-type:size}
+.lb-stage img{margin:auto;aspect-ratio:var(--lw,4)/var(--lh,5);width:min(calc(var(--lw,1600)*1px),100cqw,calc(100cqh*var(--lw,4)/var(--lh,5)));height:auto;max-width:none;max-height:none;object-fit:contain;cursor:zoom-in}
+.lb-stage.zoom img{width:calc(var(--lw,1600)*1px);max-width:none;max-height:none;cursor:zoom-out}
 .lb-bar{min-height:64px;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;padding:.5rem;max-width:100%}
 dialog.lb :focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (max-width:480px){.lb-bar{gap:.35rem;padding:.4rem .25rem}.lb-bar button{padding:.5rem .7rem;font-size:.9rem}.lb-bar span{min-width:3.2rem;font-size:.9rem}}
