@@ -39,6 +39,7 @@ const here = Astro.url.pathname;
 {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
 </head>
 <body>
+<script is:inline>document.documentElement.classList.add('js')</script>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href={url('')}>Julia Esdaile <span>Art</span></a>
@@ -53,5 +54,44 @@ const here = Astro.url.pathname;
   <p class="fine">Preview rebuild. Purchases are completed on the existing juliaesdaileart.com shop.</p>
 </footer>
 <CartUI />
+<script is:inline>
+/* R3 LOW 2: masonry via grid-row spans. DOM order (and so tab order) is unchanged; cards are placed
+   in order, each dropping into the first column position that fits. Without JS the align-items:start grid stays. */
+(function(){
+  var UNIT = 1, grids = [].slice.call(document.querySelectorAll('.grid'));
+  if (!grids.length) return;
+  function layout(g){
+    if (!g.offsetParent && getComputedStyle(g).display === 'none') return;
+    if (g.getBoundingClientRect().width === 0) return;
+    var cs = getComputedStyle(g);
+    var gap = g.__gap;
+    if (gap == null) { g.classList.remove('masonry'); gap = parseFloat(getComputedStyle(g).rowGap) || 0; g.__gap = gap; }
+    g.classList.add('masonry');
+    g.style.gridAutoRows = UNIT + 'px';
+    var cards = [].slice.call(g.children);
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      if (c.hidden) { c.style.gridRowEnd = ''; continue; }
+      var h = c.getBoundingClientRect().height;
+      c.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil((h + gap) / UNIT - 0.01));
+    }
+  }
+  function all(){ grids.forEach(layout); }
+  window.__masonry = all;
+  try { all(); } finally { document.documentElement.classList.add('mz-ready'); }
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(function(es){
+      var seen = [];
+      es.forEach(function(e){
+        var g = e.target.classList.contains('grid') ? e.target : e.target.parentElement;
+        if (g && seen.indexOf(g) < 0) { seen.push(g); layout(g); }
+      });
+    });
+    grids.forEach(function(g){ ro.observe(g); [].slice.call(g.children).forEach(function(c){ ro.observe(c); }); });
+  } else { addEventListener('resize', all); }
+  addEventListener('load', all);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
+})();
+</script>
 </body>
 </html>

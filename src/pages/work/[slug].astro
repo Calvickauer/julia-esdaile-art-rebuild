@@ -28,7 +28,7 @@ const desc = (p.description.split(/(?<=[.!])\s/)[0] || p.title).slice(0,155);
   <nav class="crumbs" aria-label="Breadcrumb"><a href={url('gallery/')}>Gallery</a>{cols[0] && <> / <a href={url('gallery/?c='+cols[0].key)}>{cols[0].label}</a></>} / <span aria-current="page">{p.title}</span></nav>
   <div class="detail">
     <div>
-      {ims.length ? <button class="main-img" type="button" id="open-lb" aria-label={'Open full-size image viewer for ' + p.title}><Pic file={ims[0].file} alt={altFor(p,0)} eager sizes="(min-width: 900px) 58vw, 92vw" /></button> : <div class="noimg" style="aspect-ratio:1">Image unavailable</div>}
+      {ims.length ? <button class="main-img" type="button" id="open-lb" style={`--ar:${img(ims[0].file)!.w} / ${img(ims[0].file)!.h};--r:${(img(ims[0].file)!.w / img(ims[0].file)!.h).toFixed(5)}`} aria-label={'Open full-size image viewer for ' + p.title}><Pic file={ims[0].file} alt={altFor(p,0)} eager sizes="(min-width: 900px) 58vw, 92vw" /></button> : <div class="noimg" style="aspect-ratio:1">Image unavailable</div>}
       {ims.length > 1 && <ul class="thumbs" aria-label="More photos">{ims.map((im,i)=> <li><button type="button" data-i={i} aria-label={'Show photo ' + (i+1) + ' of ' + ims.length} aria-current={i===0?'true':'false'}><Pic file={im.file} alt="" sizes="76px" /></button></li>)}</ul>}
     </div>
     <div class="detail-info">

@@ -40,6 +40,7 @@ function apply(){
   views.all.querySelectorAll<HTMLElement>('.card').forEach(el=>{ const ok=!c||el.dataset.c!.split(' ').includes(c); el.hidden=!ok; if(ok) shown++; });
   views.collection.querySelectorAll<HTMLElement>('[data-section]').forEach(s=>{ s.hidden = !!c && s.dataset.section!==c; });
   if(view==='collection') shown = new Set([...views.collection.querySelectorAll<HTMLElement>('[data-section]:not([hidden]) .card')].map(el=>el.dataset.id)).size;
+  (window as any).__masonry?.();
   count.textContent = shown + (shown===1?' piece':' pieces') + (view==='collection' && !c ? ' in ' + views.collection.querySelectorAll('[data-section]').length + ' collections' : '');
 }
 function go(mut:(p:URLSearchParams)=>void){ const p=q(); mut(p); history.pushState(null,'', '?'+p.toString()); apply(); }
@@ -48,5 +49,6 @@ document.querySelectorAll<HTMLAnchorElement>('.chip').forEach(a=>a.addEventListe
 sortSel.addEventListener('change',()=>go(p=>{ sortSel.value==='newest'?p.delete('sort'):p.set('sort',sortSel.value); }));
 addEventListener('popstate', apply);
 apply();
+
 </script>
 </Base>

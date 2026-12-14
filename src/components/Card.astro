@@ -2,13 +2,16 @@
 import Pic from './Pic.astro';
 import { url, priceLabel, KIND, altFor, visibleImages, collectionsOf, type Product } from '../lib/data';
 import catalog from '../data/cart-catalog.json';
+import images from '../data/images.json';
 const { p, eager = false } = Astro.props as { p: Product; eager?: boolean };
 const im = visibleImages(p)[0];
+const meta2 = im ? (images as Record<string, { w: number; h: number }>)[im.file] : undefined;
+const ar = meta2 ? (meta2.w / meta2.h).toFixed(5) : '1';
 const cols = collectionsOf(p).map((c) => c.key).join(' ');
 const multi = ((catalog as Record<string, any>)[String(p.id)]?.options?.length || 1) > 1;
 const meta = [p.medium || KIND[p.kind], p.size].filter(Boolean).join(' · ');
 ---
-<article class="card" data-c={cols} data-price={p.priceMin} data-rank={p.newestRank} data-id={p.id}>
+<article class="card" style={`--iar:${ar}`} data-c={cols} data-price={p.priceMin} data-rank={p.newestRank} data-id={p.id}>
   <a class="card-img" href={url('work/' + p.slug + '/')} tabindex="-1" aria-hidden="true">
     {im ? <Pic file={im.file} alt="" eager={eager} /> : <div class="noimg">Image unavailable</div>}
   </a>

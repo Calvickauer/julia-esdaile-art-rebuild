@@ -1,5 +1,5 @@
 [hidden]{display:none!important}
-:root{--bg:#f7f4ee;--paper:#fffdf9;--ink:#1d2a30;--muted:#4f5e65;--sea:#2b5a60;--sea-d:#1f4448;--line:#e2dcd1;--mist:#e8eeec;--serif:'Fraunces Variable',Georgia,serif;--sans:'Inter Variable',system-ui,sans-serif;--r:6px}
+:root{--bg:#f7f4ee;--paper:#fffdf9;--ink:#1d2a30;--muted:#4f5e65;--sea:#2b5a60;--sea-d:#1f4448;--line:#e2dcd1;--mist:#e8eeec;--serif:'Fraunces Variable','Fraunces Fallback',Georgia,serif;--sans:'Inter Variable','Inter Fallback',system-ui,sans-serif;--r:6px}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--sans)}
@@ -238,3 +238,18 @@ a.ci-title{min-height:48px;padding-top:calc(.35rem + 2px);padding-bottom:calc(.3
 .reveal.is-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.tilt,.tilt-portrait .tilt-inner,.reveal,.sheen{transition:none!important}.tilt{transform:none!important}.reveal.is-pending{opacity:1;transform:none}.sheen{display:none}}
 @media (hover:none),(pointer:coarse){.tilt{transform:none!important}.sheen{display:none}}
+/* R3 HIGH: reserve hero space from intrinsic ratio before the image loads */
+.main-img{width:min(100%, calc((80vh - 2*clamp(.9rem,3.5vw,2rem) - 2px) * var(--r, 1) + 2*clamp(.9rem,3.5vw,2rem) + 2px))}
+.main-img picture{width:100%}
+.main-img img{width:100%;height:auto;aspect-ratio:var(--ar, auto);max-height:none}
+/* R3 LOW 3: metric-matched fallbacks so the font swap does not move text */
+@font-face{font-family:'Fraunces Fallback';src:local('Georgia'),local('Times New Roman'),local('TimesNewRomanPSMT'),local('Liberation Serif'),local('Tinos');size-adjust:115.4%;ascent-override:84.75%;descent-override:22.1%;line-gap-override:0%}
+@font-face{font-family:'Inter Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Arimo');size-adjust:106.6%;ascent-override:90.9%;descent-override:22.6%;line-gap-override:0%}
+/* R3 LOW 2: masonry (JS adds .masonry and sets row spans; no-JS keeps the align-items:start grid) */
+.js .grid.masonry{grid-auto-rows:1px;row-gap:0;align-items:start}
+.js .grid.masonry>.card{align-self:start}
+/* R3 LOW 4: shorter, more proportional intro cards */
+.fcard-title{margin:0;font-weight:400}
+@media(min-width:700px){.fcard-media{aspect-ratio:3/2}.fcard-body{padding:1rem 1.25rem 1.15rem}}
+/* Keep grids unpainted until row spans are set, so masonry never shifts after first paint */
+.js:not(.mz-ready) .grid{visibility:hidden}
