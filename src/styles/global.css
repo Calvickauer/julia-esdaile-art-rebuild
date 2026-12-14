@@ -353,3 +353,5 @@ body.co-bar-on{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
    Open that line spacing to 49px; negative margins keep the first link line and the text above it in place; the
    wrapped line and the note below it move down ~22-24px, and the footer grows 340->362px (315->337px at 414-514px). */
 @media (max-width:514px){.site-footer p:has(a){line-height:49px;margin-top:-12px;margin-bottom:-12px}}
+/* Contact page body email link: 48px tap target. Inline block padding grows the hit area without changing layout. */
+.contact-mail{padding-block:14px}
