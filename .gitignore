@@ -5,3 +5,4 @@ content-src/images-orig/
 content-src/html/
 *.log
 lh/*.json
+qa-checks/

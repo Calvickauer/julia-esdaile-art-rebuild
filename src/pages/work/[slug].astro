@@ -9,7 +9,12 @@ const ims = visibleImages(p);
 const cols = collectionsOf(p);
 const subj = cols.filter(c=>!['prints','originals','cards'].includes(c.key));
 const pool = (subj.length?subj:cols);
-const related = all.filter(o=>o.id!==p.id && pool.some(c=>c.test(o))).sort((a,b)=>a.newestRank-b.newestRank).slice(0,4);
+// Related pieces must all belong to the ONE collection named in the heading.
+// Prefer the first subject collection; if it has fewer than 4 others, use the collection of this piece with the most others.
+const others = (c: typeof cols[number]) => all.filter(o=>o.id!==p.id && c.test(o));
+let relCol = pool[0];
+if (relCol && others(relCol).length < 4) relCol = [...cols].sort((a,b)=>others(b).length-others(a).length)[0];
+const related = relCol ? others(relCol).sort((a,b)=>a.newestRank-b.newestRank).slice(0,4) : [];
 const first = ims[0] && img(ims[0].file);
 const site = Astro.site!;
 const avail = p.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock';
@@ -36,23 +41,32 @@ const desc = (p.description.split(/(?<=[.!])\s/)[0] || p.title).slice(0,155);
       <div class="desc" set:html={p.descriptionHtml} />
     </div>
   </div>
-  {related.length > 0 && <section aria-labelledby="rel" style="margin-top:4rem"><div class="section-head"><h2 id="rel">More from {pool[0]?.label}</h2></div><div class="grid">{related.map(o=> <Card p={o} />)}</div></section>}
+  {related.length > 0 && <section aria-labelledby="rel" style="margin-top:4rem" data-rel-collection={relCol.key}><div class="section-head"><h2 id="rel">More from {relCol.label}</h2></div><div class="grid">{related.map(o=> <Card p={o} />)}</div></section>}
 </div>
 <dialog class="lb" id="lb" aria-label={'Image viewer: ' + p.title}>
   <div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" /></div>
-  <div class="lb-bar"><button type="button" id="lb-prev">Previous</button><span id="lb-pos" aria-live="polite"></span><button type="button" id="lb-next">Next</button><button type="button" id="lb-zoom">Zoom</button><button type="button" id="lb-close">Close</button></div>
+  <div class="lb-bar"><button type="button" id="lb-prev">Previous</button><span id="lb-pos" aria-live="polite"></span><button type="button" id="lb-next">Next</button><button type="button" id="lb-zoom" aria-pressed="false">Zoom</button><button type="button" id="lb-close">Close</button></div>
 </dialog>
 <script is:inline define:vars={{ srcs: ims.map(i=>img(i.file)!.largest), mids: ims.map(i=>img(i.file)!), alts: ims.map((_,i)=>altFor(p,i)) }}>
 let cur=0; const lb=document.getElementById('lb'), im=document.getElementById('lb-img'), st=document.getElementById('lb-stage'), pos=document.getElementById('lb-pos');
 const main=document.querySelector('#open-lb picture');
-function show(i){ cur=(i+srcs.length)%srcs.length; im.src=srcs[cur]; im.alt=alts[cur]; pos.textContent=(cur+1)+' / '+srcs.length; st.classList.remove('zoom'); }
+const zb=document.getElementById('lb-zoom'); let mainIdx=0;
+function setZoom(on){ st.classList.toggle('zoom',on); zb.setAttribute('aria-pressed', String(on)); zb.textContent = on ? 'Zoom out' : 'Zoom'; st.scrollTop=0; st.scrollLeft=0; }
+function placeholder(i){ // already-loaded image for photo i (main image if it shows i, else its thumbnail), falling back to the mid-size file
+  const g=main&&main.querySelector('img'); if(g && i===mainIdx && g.currentSrc) return g.currentSrc;
+  const t=document.querySelectorAll('.thumbs img')[i]; if(t && t.complete && t.naturalWidth) return t.currentSrc;
+  if(g && i===mainIdx) return g.src; return mids[i].src; }
+function show(i){ cur=(i+srcs.length)%srcs.length; im.alt=alts[cur]; pos.textContent=(cur+1)+' / '+srcs.length; setZoom(false);
+  const want=cur;
+  im.src = placeholder(want) || srcs[want];
+  const big=new Image(); big.onload=()=>{ if(cur===want && im.getAttribute('src')!==srcs[want]) im.src=srcs[want]; }; big.src=srcs[want]; }
 function setMain(i){ cur=i; if(!main) return; const m=mids[i]; const s=main.querySelectorAll('source'); s[0].srcset=m.avif; s[1].srcset=m.webp; const g=main.querySelector('img'); g.src=m.src; g.width=m.w; g.height=m.h; g.alt=alts[i]; document.querySelectorAll('.thumbs button').forEach((b,j)=>b.setAttribute('aria-current', String(j===i))); }
 document.getElementById('open-lb')?.addEventListener('click',()=>{ show(cur); lb.showModal(); document.getElementById('lb-close').focus(); });
 document.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click',()=>setMain(+b.dataset.i)));
 document.getElementById('lb-prev').onclick=()=>show(cur-1); document.getElementById('lb-next').onclick=()=>show(cur+1);
-const z=()=>st.classList.toggle('zoom'); document.getElementById('lb-zoom').onclick=z; im.onclick=z;
+const z=()=>setZoom(!st.classList.contains('zoom')); zb.onclick=z; im.onclick=z;
 document.getElementById('lb-close').onclick=()=>lb.close();
-lb.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') show(cur-1); if(e.key==='ArrowRight') show(cur+1); if(e.key==='Tab'){ const f=[...lb.querySelectorAll('button')]; const a=f[0], z2=f[f.length-1]; if(e.shiftKey&&document.activeElement===a){e.preventDefault();z2.focus();} else if(!e.shiftKey&&document.activeElement===z2){e.preventDefault();a.focus();} } });
+lb.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') show(cur-1); if(e.key==='ArrowRight') show(cur+1); if(e.key==='Tab'){ const f=[...lb.querySelectorAll('button')].filter(b=>!b.hidden); const a=f[0], z2=f[f.length-1]; if(e.shiftKey&&document.activeElement===a){e.preventDefault();z2.focus();} else if(!e.shiftKey&&document.activeElement===z2){e.preventDefault();a.focus();} } });
 lb.addEventListener('close',()=>{ setMain(cur); document.getElementById('open-lb').focus(); });
 if(srcs.length<2){ document.getElementById('lb-prev').hidden=true; document.getElementById('lb-next').hidden=true; }
 </script>

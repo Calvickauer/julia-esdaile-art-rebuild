@@ -39,8 +39,8 @@ function apply(){
   let shown=0;
   views.all.querySelectorAll<HTMLElement>('.card').forEach(el=>{ const ok=!c||el.dataset.c!.split(' ').includes(c); el.hidden=!ok; if(ok) shown++; });
   views.collection.querySelectorAll<HTMLElement>('[data-section]').forEach(s=>{ s.hidden = !!c && s.dataset.section!==c; });
-  if(view==='collection') shown = [...views.collection.querySelectorAll<HTMLElement>('[data-section]:not([hidden]) .card')].length;
-  count.textContent = shown + (shown===1?' piece':' pieces') + (view==='collection' && !c ? ' across collections' : '');
+  if(view==='collection') shown = new Set([...views.collection.querySelectorAll<HTMLElement>('[data-section]:not([hidden]) .card')].map(el=>el.dataset.id)).size;
+  count.textContent = shown + (shown===1?' piece':' pieces') + (view==='collection' && !c ? ' in ' + views.collection.querySelectorAll('[data-section]').length + ' collections' : '');
 }
 function go(mut:(p:URLSearchParams)=>void){ const p=q(); mut(p); history.pushState(null,'', '?'+p.toString()); apply(); }
 document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(b=>b.addEventListener('click',()=>go(p=>{ b.dataset.view==='all'?p.delete('view'):p.set('view',b.dataset.view!); })));
