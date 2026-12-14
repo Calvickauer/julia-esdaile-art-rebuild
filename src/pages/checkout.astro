@@ -1,45 +1,154 @@
 ---
 import Base from '../layouts/Base.astro';
-import { url } from '../lib/data';
+import { url, all } from '../lib/data';
+// Her own shipping / international wording, verbatim, taken from each product description (same rules as the product page buy box).
+const lines: string[] = [];
+const kinds: string[] = [];
+const byPid: Record<string, number[]> = {};
+const add = (pid: number, text: string, kind: string) => {
+  let k = lines.indexOf(text);
+  if (k < 0) { lines.push(text); kinds.push(kind); k = lines.length - 1; }
+  (byPid[pid] ||= []).push(k);
+};
+for (const p of all) {
+  const d = p.description || '';
+  if (/This piece comes with free shipping!/i.test(d)) add(p.id, 'This piece comes with free shipping!', 's');
+  else if (/This item has free shipping!/i.test(d)) add(p.id, 'This item has free shipping!', 's');
+  if (/Items will be shipped within 5-6 business days of the order being placed/i.test(d)) add(p.id, 'Items will be shipped within 5-6 business days of the order being placed.', 's');
+  if (/All pieces can be shipped internationally!/i.test(d)) add(p.id, 'All pieces can be shipped internationally! There will be additional fees – please email me at julia@juliaesdaileart.com for a shipping estimate prior to purchasing.', 'i');
+  else if (/not available for international purchase via my website/i.test(d)) add(p.id, 'This item is not available for international purchase via my website, however I do ship internationally! Please contact me at julia@juliaesdaileart.com to purchase as shipping costs will be added to the item.', 'i');
+  else if (/For international shipping please contact me/i.test(d)) add(p.id, 'For international shipping please contact me at julia@juliaesdaileart.com to calculate shipping costs prior to purchase.', 'i');
+}
 ---
 <Base title="Checkout handoff" description="Move your cart to Julia Esdaile Art's shop to complete checkout." noindex>
-<div class="wrap prose">
-  <p class="eyebrow">Checkout</p>
-  <h1>Send your cart to Julia's shop</h1>
-  <div id="handoff">
-    <p>Loading your cart…</p>
+<div class="wrap co">
+  <header class="co-head">
+    <p class="eyebrow">Checkout</p>
+    <h1>Send your cart to Julia's shop</h1>
+    <p class="co-lede">Julia's shop adds one item per visit, so each item is sent separately. Send each item below, then continue to the shop checkout.</p>
+  </header>
+  <div id="handoff" class="co-root">
+    <p class="co-loading">Loading your cart…</p>
   </div>
   <noscript><p>Checkout needs JavaScript to read your cart. You can also buy directly on <a href="https://juliaesdaileart.com/">juliaesdaileart.com</a>.</p></noscript>
 </div>
-<script is:inline define:vars={{ base: url('') }}>
+<script type="application/json" id="co-data" set:html={JSON.stringify({ base: url(''), lines, kinds, byPid })}></script>
+<script is:inline>
 function initHandoff(){
-  var C = window.JEACart; root=document.getElementById('handoff');
-  var STATE='jea-handoff-v1';
-  var items=C.items();
+  var D = JSON.parse(document.getElementById('co-data').textContent), base = D.base, lines = D.lines, kinds = D.kinds, byPid = D.byPid;
+  var C = window.JEACart, root = document.getElementById('handoff');
+  var STATE = 'jea-handoff-v1', SHOP = 'https://juliaesdaileart.com/';
+  var items = [], sig = '', sentEls = [];
   function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function key(i){ return i.pid+':'+(i.vid||0)+':'+(i.val||''); }
   function loadState(){ try{ return JSON.parse(sessionStorage.getItem(STATE)||'{}'); }catch(e){ return {}; } }
-  function draw(){
-    if(!items.length){ root.innerHTML='<p>Your cart is empty.</p><p><a class="btn btn-secondary btn-lg" href="'+base+'gallery/">Browse the gallery</a></p>'; return; }
-    if(items.length===1){ location.replace(C.url(items[0],'checkout')); return; }
-    var st=loadState();
-    var h='<p>Julia\'s shop adds one item per visit, so each item is sent separately. Add each item below (each link opens the shop\'s cart in a new tab with that item added<span class="sr-only"> (opens in a new tab)</span>), then continue to the shop checkout.</p><ol class="handoff-list">';
-    items.forEach(function(i, n){
-      var p=C.catalog[i.pid], o=C.opt(i.pid, i.vid, i.val)||p.options[0];
-      var done = st[key(i)];
-      h+='<li class="handoff-item'+(done?' is-sent':'')+'">'+(p.thumb?'<span class="ci-thumb"><img src="'+base+p.thumb.src+'" alt="" width="'+p.thumb.w+'" height="'+p.thumb.h+'"></span>':'')+
-        '<div><p class="ci-title">'+esc(p.title)+'</p>'+(o.label?'<p class="ci-variant">'+esc(o.label)+'</p>':'')+'<p class="ci-variant">Quantity '+i.qty+' · '+C.money(o.price*i.qty)+'</p>'+
-        '<p class="sent-note"'+(done?'':' hidden')+'><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Sent to shop cart</p></div>'+
-        '<a class="btn '+(done?'btn-secondary':'btn-primary')+' btn-lg" data-send="'+key(i)+'" href="'+C.url(i,'cart')+'" target="_blank" rel="noopener">'+(done?'Send again':'Add item '+(n+1)+' to shop cart')+'</a></li>';
+  var CHECK = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var OUT = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CHEV = '<svg class="co-chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var NEWTAB = '<span class="sr-only"> (opens in a new tab)</span>';
+
+  function rows(){
+    return items.map(function(i){
+      var p = C.catalog[i.pid], o = C.opt(i.pid, i.vid, i.val) || p.options[0];
+      return { i:i, p:p, o:o, k:key(i) };
     });
-    h+='</ol><p class="handoff-actions"><a class="btn btn-primary btn-lg" href="https://juliaesdaileart.com/checkout/" target="_blank" rel="noopener">Continue to shop checkout</a> <a class="btn btn-secondary btn-lg" href="https://juliaesdaileart.com/cart/" target="_blank" rel="noopener">Review shop cart</a></p>';
-    root.innerHTML=h;
   }
-  root.addEventListener('click', function(e){ var a=e.target.closest('[data-send]'); if(!a) return; var st=loadState(); st[a.getAttribute('data-send')]=1; try{ sessionStorage.setItem(STATE, JSON.stringify(st)); }catch(x){} setTimeout(draw, 0); });
-  document.addEventListener('visibilitychange', function(){ if(!document.hidden) draw(); });
-  window.addEventListener('focus', draw);
-  window.addEventListener('pageshow', draw);
-  draw();
+
+  function notes(rs, kind){
+    var used = {}, order = [];
+    rs.forEach(function(r){ (byPid[r.i.pid]||[]).forEach(function(k){ if(kinds[k]!==kind) return; if(!used[k]){ used[k]=[]; order.push(k); } if(used[k].indexOf(r.p.title)<0) used[k].push(r.p.title); }); });
+    var titles = []; rs.forEach(function(r){ if(titles.indexOf(r.p.title)<0) titles.push(r.p.title); });
+    return order.map(function(k){
+      var who = used[k].length===titles.length ? '' : '<strong>'+used[k].map(esc).join(', ')+'</strong>: ';
+      return '<li>'+who+esc(lines[k]).replace(/julia@juliaesdaileart\.com/g,'<a href="mailto:julia@juliaesdaileart.com">julia@juliaesdaileart.com</a>')+'</li>';
+    }).join('');
+  }
+
+  function detailsHtml(rs){
+    var ship = notes(rs,'s'), intl = notes(rs,'i');
+    var mail = '<a href="mailto:julia@juliaesdaileart.com">julia@juliaesdaileart.com</a>';
+    function d(title, body){ return '<details class="co-more"><summary>'+title+CHEV+'</summary><div class="co-more-body">'+body+'</div></details>'; }
+    return '<section class="co-info" aria-labelledby="co-info-h"><h2 id="co-info-h" class="co-info-h">Good to know</h2>'+
+      d('Why one tap per item?','<p>Julia\'s shop adds one item per visit, so each item is sent separately. Each Send button opens the shop\'s cart in a new tab with that item added. Once every item is sent, continue to the shop checkout.</p>')+
+      d('Shipping', (ship?'<ul>'+ship+'</ul>':'')+'<p>Payment and shipping are completed on Julia\'s existing shop, juliaesdaileart.com.</p>')+
+      d('International orders', intl?'<ul>'+intl+'</ul>':'<p>For international shipping estimates, the shop listings ask you to email Julia before purchasing: '+mail+'.</p>')+
+      d('Help and contact','<p>Email Julia: '+mail+'</p><p>For questions about shipping time frames or international shipping estimates, the shop listings ask you to email Julia before purchasing.</p>')+
+      '</section>';
+  }
+
+  function build(){
+    items = C.items();
+    sig = items.map(function(i){ return key(i)+'x'+i.qty; }).join('|');
+    document.body.classList.remove('co-bar-on'); var lede=document.querySelector('.co-lede'); if(lede) lede.hidden=!(items.length>1);
+    if(!items.length){
+      root.innerHTML = '<div class="co-empty"><p class="co-empty-t">Your cart is empty.</p><p><a class="btn btn-secondary btn-lg" href="'+base+'gallery/">Browse the gallery</a></p></div>';
+      return;
+    }
+    if(items.length===1){ location.replace(C.url(items[0],'checkout')); return; }
+    var rs = rows(), total = 0, h = '';
+    h += '<div class="co-grid"><div class="co-main">';
+    h += '<section class="co-card" aria-labelledby="co-s1"><h2 id="co-s1" class="co-step"><span class="co-num" aria-hidden="true">1</span><span><span class="sr-only">Step 1: </span>Send each item to Julia\'s shop</span></h2>';
+    h += '<div class="co-prog"><p class="co-prog-t" id="co-prog-t" role="status"></p><div class="co-track" id="co-track" role="progressbar" aria-labelledby="co-prog-t" aria-valuemin="0" aria-valuemax="'+rs.length+'" aria-valuenow="0">';
+    rs.forEach(function(){ h += '<span class="co-seg"></span>'; });
+    h += '</div></div><ol class="co-list">';
+    rs.forEach(function(r, n){
+      var line = r.o.price*r.i.qty; total += line;
+      h += '<li class="co-item" data-k="'+esc(r.k)+'">'+
+        (r.p.thumb?'<span class="ci-thumb co-thumb"><img src="'+base+r.p.thumb.src+'" alt="" width="'+r.p.thumb.w+'" height="'+r.p.thumb.h+'"></span>':'<span class="ci-thumb co-thumb" aria-hidden="true"></span>')+
+        '<div class="co-info-c"><p class="co-title">'+esc(r.p.title)+'</p>'+(r.o.label?'<p class="co-var">'+esc(r.o.label)+'</p>':'')+
+        '<p class="co-var">Quantity '+r.i.qty+' · '+C.money(r.o.price)+(r.i.qty>1?' each':'')+'</p>'+
+        '<p class="co-sent"><span class="co-badge">'+CHECK+' Sent to shop cart</span></p></div>'+
+        '<p class="co-line"><span class="sr-only">Line total </span>'+C.money(line)+'</p>'+
+        '<a class="btn btn-lg co-send" data-send="'+esc(r.k)+'" href="'+C.url(r.i,'cart')+'" target="_blank" rel="noopener" aria-label="Send to shop: '+esc(r.p.title)+' (item '+(n+1)+' of '+rs.length+', opens in a new tab)"><span class="co-send-t">Send to shop</span>'+OUT+'</a></li>';
+    });
+    h += '</ol><p class="co-sub"><span>Subtotal</span><span>'+C.money(total)+'</span></p></section>';
+    h += detailsHtml(rs);
+    h += '</div><aside class="co-aside" aria-labelledby="co-s2"><div class="co-card co-card-2"><h2 id="co-s2" class="co-step"><span class="co-num" aria-hidden="true">2</span><span><span class="sr-only">Step 2: </span>Continue to checkout</span></h2>'+
+      '<p class="co-hint" id="co-hint"></p>'+
+      '<p class="co-actions"><a class="btn btn-primary btn-lg co-go" href="'+SHOP+'checkout/" target="_blank" rel="noopener">Continue to checkout'+OUT+NEWTAB+'</a>'+
+      '<a class="btn btn-secondary btn-lg" href="'+SHOP+'cart/" target="_blank" rel="noopener">Review shop cart'+NEWTAB+'</a></p>'+
+      '<p class="co-fine">Payment and shipping are completed on Julia\'s existing shop, juliaesdaileart.com.</p></div></aside></div>';
+    h += '<div class="co-bar" id="co-bar"><p class="co-bar-t" id="co-bar-t" aria-hidden="true"></p><a class="btn btn-primary btn-lg" href="'+SHOP+'checkout/" target="_blank" rel="noopener">Continue to checkout'+OUT+NEWTAB+'</a></div>';
+    root.innerHTML = h;
+    document.body.classList.add('co-bar-on');
+    update();
+  }
+
+  function update(){
+    var st = loadState(), n = 0, total = items.length;
+    var els = root.querySelectorAll('.co-item');
+    Array.prototype.forEach.call(els, function(li){
+      var done = !!st[li.getAttribute('data-k')];
+      if(done) n++;
+      li.classList.toggle('is-sent', done);
+      var a = li.querySelector('[data-send]');
+      a.classList.toggle('btn-primary', !done); a.classList.toggle('btn-secondary', done);
+      a.querySelector('.co-send-t').textContent = done ? 'Send again' : 'Send to shop';
+      var al = a.getAttribute('aria-label');
+      a.setAttribute('aria-label', al.replace(/^(Send to shop|Send again):/, done ? 'Send again:' : 'Send to shop:'));
+    });
+    var txt = n===total ? 'All '+total+' items sent' : n+' of '+total+' items sent';
+    var t = document.getElementById('co-prog-t'); if(t && t.textContent!==txt) t.textContent = txt;
+    var bt = document.getElementById('co-bar-t'); if(bt) bt.textContent = txt;
+    var track = document.getElementById('co-track');
+    if(track){ track.setAttribute('aria-valuenow', n); track.setAttribute('aria-valuetext', txt);
+      Array.prototype.forEach.call(track.children, function(s, k){ s.classList.toggle("on", n>k); }); }
+    var hint = document.getElementById('co-hint');
+    if(hint) hint.textContent = n===total ? 'Every item is in the shop cart. Continue to the shop checkout.' : (total-n)+(total-n===1?' item still needs':' items still need')+' to be sent. You can also review the shop cart first.';
+    root.classList.toggle('all-sent', n===total);
+  }
+
+  root.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('[data-send]') : null; if(!a) return;
+    var st = loadState(); st[a.getAttribute('data-send')] = 1;
+    try{ sessionStorage.setItem(STATE, JSON.stringify(st)); }catch(x){}
+    setTimeout(update, 0);
+  });
+  function sync(){ var cur = C.items().map(function(i){ return key(i)+'x'+i.qty; }).join('|'); if(cur!==sig) build(); else update(); }
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) sync(); });
+  window.addEventListener('focus', sync);
+  window.addEventListener('pageshow', sync);
+  build();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHandoff); else initHandoff();
 </script>
