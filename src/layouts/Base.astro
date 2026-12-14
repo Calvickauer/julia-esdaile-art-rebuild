@@ -70,6 +70,47 @@ const here = Astro.url.pathname;
     var w = g.clientWidth;
     return Math.max(1, Math.floor((w + CGAP) / (Math.min(w, MINW) + CGAP) + 0.001));
   }
+  // Placement (page order preserved; only the column of each card is chosen).
+  // 1) Near-shortest with lookahead: a card may go into any column whose current height is within
+  //    10% (or 450px, whichever is more) of the shortest column. Among those, pick the column that
+  //    leaves the smallest spread after the remaining cards are filled shortest-first.
+  // 2) End-of-list balancing: try every placement of the last two rows (2 x columns cards) and keep
+  //    the one with the smallest spread (fewest moves on ties).
+  var TOL = 0.10, FLOOR = 450;
+  function spreadOf(e){ return Math.max.apply(null, e) - Math.min.apply(null, e); }
+  function shortestOf(e){ var b = 0; for (var j = 1; j < e.length; j++) if (e[j] < e[b] - 0.5) b = j; return b; }
+  function assign(vis, cols, gap){
+    var n = vis.length, hs = vis.map(function(c){ return c.getBoundingClientRect().height + gap; });
+    var col = [], e = []; for (var k = 0; k < cols; k++) e.push(0);
+    for (var i = 0; i < n; i++) {
+      var mn = Math.min.apply(null, e), lim = mn + Math.max(mn * TOL, FLOOR), best = -1, bestScore = Infinity;
+      for (var c = 0; c < cols; c++) {
+        if (e[c] > lim + 0.5) continue;
+        var ee = e.slice(); ee[c] += hs[i];
+        for (var q = i + 1; q < n; q++) ee[shortestOf(ee)] += hs[q];
+        var sc = spreadOf(ee);
+        if (sc < bestScore - 0.5) { bestScore = sc; best = c; }
+      }
+      if (best < 0) best = shortestOf(e);
+      col.push(best); e[best] += hs[i];
+    }
+    if (cols > 1 && n > cols) {
+      var K = Math.min(n, 2 * cols), start = n - K, total = Math.pow(cols, K);
+      if (total <= 70000) {
+        var ends = function(cc){ var r = []; for (var z = 0; z < cols; z++) r.push(0); for (var y = 0; y < n; y++) r[cc[y]] += hs[y]; return r; };
+        var bestCol = col.slice(), bestS = spreadOf(ends(col)), bestMoves = 0;
+        for (var m = 0; m < total; m++) {
+          var cc = col.slice(), x = m;
+          for (var t2 = start; t2 < n; t2++) { cc[t2] = x % cols; x = Math.floor(x / cols); }
+          var s2 = spreadOf(ends(cc)), mv = 0;
+          for (var t3 = start; t3 < n; t3++) if (cc[t3] !== col[t3]) mv++;
+          if (s2 < bestS - 0.5 || (Math.abs(s2 - bestS) <= 0.5 && mv < bestMoves)) { bestS = s2; bestCol = cc; bestMoves = mv; }
+        }
+        col = bestCol;
+      }
+    }
+    for (var w = 0; w < n; w++) vis[w].__col = col[w];
+  }
   function layout(g){
     if (!g.offsetParent && getComputedStyle(g).display === 'none') return;
     if (g.getBoundingClientRect().width === 0) return;
@@ -85,15 +126,7 @@ const here = Astro.url.pathname;
     for (var v = 0; v < cards.length; v++) if (!cards[v].hidden) vis.push(cards[v]);
     var key = cols + ':' + vis.map(function(c){ return c.dataset.id || c.dataset.slug || Array.prototype.indexOf.call(g.children, c) + '#' + (c.textContent || '').slice(0, 24); }).join(',');
     if (g.__key !== key) {
-      // Assign each visible card, in page order, to the column that is currently shortest.
-      var h = vis.map(function(c){ return c.getBoundingClientRect().height; });
-      var ends = []; for (var k = 0; k < cols; k++) ends.push(0);
-      for (var i = 0; i < vis.length; i++) {
-        var best = 0;
-        for (var j = 1; j < cols; j++) if (ends[j] < ends[best] - 0.5) best = j;
-        vis[i].__col = best;
-        ends[best] += h[i] + gap;
-      }
+      assign(vis, cols, gap);
       g.__key = key;
     }
     var colEnd = []; for (var e = 0; e < cols; e++) colEnd.push(1);
