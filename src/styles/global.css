@@ -330,3 +330,7 @@ body.co-bar-on .toast{bottom:5.5rem}
   .co-bar .btn{padding-inline:.6rem;font-size:.95rem;white-space:nowrap}
   .co-bar .btn svg{display:none}
 }
+
+/* Cart drawer: link to the current shop handoff (draft note replacement) */
+.drawer-foot .drawer-shop{margin:-.35rem 0 -.35rem;font-size:.85rem}
+.drawer-shop a{display:inline-flex;align-items:center;min-height:48px;padding:.3rem 0;color:#173538;text-decoration:underline;text-underline-offset:3px}

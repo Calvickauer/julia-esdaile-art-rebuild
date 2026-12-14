@@ -10,7 +10,8 @@ import { url } from '../lib/data';
   <div class="drawer-body" id="cart-body"></div>
   <div class="drawer-foot" id="cart-foot" hidden>
     <p class="subtotal"><span>Subtotal</span> <strong id="cart-subtotal"></strong></p>
-    <p class="fine">Shipping is calculated on Julia's shop. Payment is completed there.</p>
+    <p class="fine">Review your order and check out.</p>
+    <p class="drawer-shop"><a href={url('checkout/handoff/')}>Buy now on Julia's current shop</a></p>
     <button type="button" class="btn btn-primary btn-lg btn-block" id="cart-checkout">Checkout</button>
     <button type="button" class="btn btn-secondary btn-lg btn-block" id="cart-continue">Continue browsing</button>
   </div>
