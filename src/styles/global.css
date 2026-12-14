@@ -346,3 +346,10 @@ body.co-bar-on{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .site-header .brand{display:inline-flex;align-items:center;min-height:48px;margin-block:-5px}
 .site-header nav a{display:inline-flex;align-items:center;min-height:48px;margin-block:-3px}
 @media(min-width:900px){body.co-bar-on{padding-bottom:0}}
+/* Footer links: 48px tap targets. Kept inline (not inline-flex) so narrow-screen line wrapping is unchanged;
+   block padding grows the hit area without affecting layout. */
+.site-footer p a{padding-block:15px}
+/* Below 515px the cart link wraps onto a second line ~25px under the first, so the two 49px targets would overlap.
+   Open that line spacing to 49px; negative margins keep the first link line and the text above it in place; the
+   wrapped line and the note below it move down ~22-24px, and the footer grows 340->362px (315->337px at 414-514px). */
+@media (max-width:514px){.site-footer p:has(a){line-height:49px;margin-top:-12px;margin-bottom:-12px}}
