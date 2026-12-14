@@ -37,9 +37,9 @@ const desc = (p.description.split(/(?<=[.!])\s/)[0] || p.title).slice(0,155);
       {!p.inStock && <p class="sold">Sold out</p>}
       {(p.medium||p.size) && <p class="card-meta" style="font-size:1rem">{[p.medium,p.size].filter(Boolean).join(' · ')}</p>}
       <BuyBox p={p} />
-      <div class="desc" set:html={p.descriptionHtml} />
     </div>
   </div>
+  <div class="desc desc-block" set:html={p.descriptionHtml} />
   {related.length > 0 && <section aria-labelledby="rel" style="margin-top:4rem" data-rel-collection={relCol.key}><div class="section-head"><h2 id="rel">More from {relCol.label}</h2></div><div class="grid">{related.map(o=> <Card p={o} />)}</div></section>}
 </div>
 <dialog class="lb" id="lb" aria-label={'Image viewer: ' + p.title}>
