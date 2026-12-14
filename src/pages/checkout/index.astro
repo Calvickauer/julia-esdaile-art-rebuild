@@ -1,0 +1,352 @@
+---
+import Base from '../../layouts/Base.astro';
+import AddressFields from '../../components/AddressFields.astro';
+import Field from '../../components/Field.astro';
+import { url } from '../../lib/data';
+import { lines, kinds, byPid, freePids } from '../../lib/shipcopy';
+import { APPLE_PAY_PATH, GOOGLE_PAY_PATH } from '../../lib/marks';
+const handoff = url('checkout/handoff/');
+---
+<Base title="Checkout (design preview)" description="Design draft of the Julia Esdaile Art checkout. Orders aren't taken here." noindex>
+<script is:inline>(function(){try{var a=JSON.parse(localStorage.getItem('jea-cart-v1')||'[]');if(!Array.isArray(a)||!a.length)document.documentElement.classList.add('ck-empty')}catch(e){document.documentElement.classList.add('ck-empty')}})()</script>
+<div class="wrap ck">
+  <section class="ck-banner" aria-labelledby="ck-banner-t">
+    <svg class="ck-banner-i" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5M12 7.6v.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <div>
+      <p class="ck-banner-t" id="ck-banner-t">Design preview — orders aren't taken here.</p>
+      <p class="ck-banner-s">Nothing you type on this page is saved or sent.</p>
+      <a class="ck-shoplink" href={handoff}>Buy now on Julia's current shop <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
+
+  <header class="ck-head">
+    <p class="eyebrow">Design preview</p>
+    <h1>Checkout</h1>
+  </header>
+
+  <div class="ck-emptystate" id="ck-empty">
+    <div class="ck-card ck-emptycard">
+      <p class="ck-empty-t">Your cart is empty.</p>
+      <p class="ck-empty-s">Add a painting, print, card set or sticker, and it will appear here.</p>
+      <div id="ck-undo-empty"></div>
+      <p><a class="btn btn-primary btn-lg" href={url('gallery/')}>Browse the gallery</a></p>
+    </div>
+  </div>
+
+  <div class="ck-grid" id="ck-grid">
+    <aside class="ck-aside" aria-label="Order summary">
+      <div class="ck-sum" id="ck-sum">
+        <button type="button" class="ck-sumtoggle" id="ck-sumtoggle" aria-expanded="false" aria-controls="ck-sumpanel">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.5" fill="currentColor"/><circle cx="17.5" cy="20" r="1.5" fill="currentColor"/></svg>
+          <span class="ck-sumtoggle-t" id="ck-sumtoggle-t">Show order summary</span>
+          <svg class="co-chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="ck-sumpanel ck-card" id="ck-sumpanel">
+          <h2 class="ck-h" id="ck-sum-h">Order summary</h2>
+          <div id="ck-undo"></div>
+          <ul class="ck-lines" id="ck-lines"><li class="ck-loading">Loading your order…</li></ul>
+          <div class="ck-disc">
+            <button type="button" class="ck-disc-t" id="ck-disc-t" aria-expanded="false" aria-controls="ck-disc-p">Have a discount code?<svg class="co-chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div id="ck-disc-p" hidden>
+              <label for="ck-code">Discount code</label>
+              <div class="ck-disc-row">
+                <input id="ck-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+                <button type="button" class="btn btn-secondary" id="ck-apply" aria-disabled="true" aria-describedby="ck-disc-note">Apply</button>
+              </div>
+              <p class="ck-note" id="ck-disc-note"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 8v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Discount codes are applied on the live store. Nothing is applied here.</span></p>
+            </div>
+          </div>
+          <dl class="ck-totals">
+            <div><dt>Subtotal</dt><dd id="ck-sub">–</dd></div>
+            <div><dt>Shipping</dt><dd id="ck-ship">–</dd></div>
+            <div><dt>Tax</dt><dd>Calculated at checkout</dd></div>
+            <div class="ck-total"><dt>Total</dt><dd id="ck-total">–</dd></div>
+          </dl>
+        </div>
+      </div>
+    </aside>
+
+    <div class="ck-main">
+      <section class="ck-express" aria-labelledby="ck-exp-h">
+        <h2 class="ck-eyebrow" id="ck-exp-h">Express checkout</h2>
+        <div class="ck-wallets">
+          <button type="button" class="ck-wallet ck-apple" data-wallet="Apple Pay" aria-disabled="true" aria-label="Apple Pay (preview only, not active)"><svg viewBox="4.2 7.8 15.6 8.4" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d={APPLE_PAY_PATH}/></svg></button>
+          <button type="button" class="ck-wallet ck-google" data-wallet="Google Pay" aria-disabled="true" aria-label="Google Pay (preview only, not active)"><svg viewBox="0 7 24 10.4" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d={GOOGLE_PAY_PATH}/></svg></button>
+          <button type="button" class="ck-wallet ck-generic" data-wallet="Express wallet" aria-disabled="true" aria-label="Express wallet (preview only, not active)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M16 14.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 6l9-2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Express wallet</span></button>
+        </div>
+        <p class="ck-note" id="ck-wnote"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 8v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Preview only: these three buttons are placeholders and do nothing.</span></p>
+        <p class="ck-or" aria-hidden="true"><span>Or enter your details below</span></p>
+      </section>
+
+      <form class="ck-form" id="ck-form" novalidate onsubmit="return false" aria-label="Checkout details (design preview)">
+        <p class="ck-req-note">All fields are required unless marked optional.</p>
+
+        <section class="ck-card" aria-labelledby="ck-h-contact">
+          <h2 class="ck-h" id="ck-h-contact"><span class="ck-num" aria-hidden="true">1</span>Contact</h2>
+          <Field id="ck-email" label="Email" ac="email" type="email" kind="email" inputmode="email" msg="Enter your email address." />
+          <label class="ck-check"><input type="checkbox" id="ck-news" name="ck-news" /><span class="ck-box" aria-hidden="true"></span><span>Email me with news and offers <span class="ck-opt">(optional)</span></span></label>
+        </section>
+
+        <section class="ck-card" aria-labelledby="ck-h-ship">
+          <h2 class="ck-h" id="ck-h-ship"><span class="ck-num" aria-hidden="true">2</span>Shipping address</h2>
+          <AddressFields p="ship" tok="shipping" withPhone />
+        </section>
+
+        <section class="ck-card" aria-labelledby="ck-h-bill">
+          <h2 class="ck-h" id="ck-h-bill"><span class="ck-num" aria-hidden="true">3</span>Billing address</h2>
+          <label class="ck-check"><input type="checkbox" id="bill-same" name="bill-same" checked aria-controls="bill-fields" /><span class="ck-box" aria-hidden="true"></span><span>Same as shipping address</span></label>
+          <div id="bill-fields" hidden><AddressFields p="bill" tok="billing" /></div>
+        </section>
+
+        <section class="ck-card" aria-labelledby="ck-h-pay">
+          <h2 class="ck-h" id="ck-h-pay"><span class="ck-num" aria-hidden="true">4</span>Payment</h2>
+          <div class="ck-pay">
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <p>Secure card fields from WooPayments appear here</p>
+          </div>
+        </section>
+
+        <div class="ck-place">
+          <p class="ck-reason" id="ck-reason"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 8v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Place order is switched off. This is a design preview, and orders aren't taken here.</span></p>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="ck-place" aria-disabled="true" aria-describedby="ck-reason">Place order</button>
+          <p class="ck-status" id="ck-status" role="status"></p>
+        </div>
+      </form>
+
+      <section class="co-info ck-info" aria-labelledby="ck-info-h">
+        <h2 id="ck-info-h" class="co-info-h">Good to know</h2>
+        <details class="co-more"><summary>Shipping &amp; delivery<svg class="co-chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="co-more-body" id="ck-d-ship"><p>Add items to your cart to see the shipping wording for them.</p></div></details>
+        <details class="co-more"><summary>International orders<svg class="co-chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="co-more-body" id="ck-d-intl"><p>For international shipping estimates, the shop listings ask you to email Julia before purchasing: <a class="ck-mail" href="mailto:julia@juliaesdaileart.com">julia@juliaesdaileart.com</a>.</p></div></details>
+        <details class="co-more"><summary>Help &amp; contact<svg class="co-chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="co-more-body"><p>Email Julia: <a class="ck-mail" href="mailto:julia@juliaesdaileart.com">julia@juliaesdaileart.com</a></p><p>For questions about shipping time frames or international shipping estimates, the shop listings ask you to email Julia before purchasing.</p></div></details>
+      </section>
+    </div>
+  </div>
+  <noscript><p class="ck-ns">This draft needs JavaScript to read your cart.</p></noscript>
+  <p class="sr-only" id="ck-live" aria-live="polite" aria-atomic="true"></p>
+</div>
+<script type="application/json" id="ck-data" set:html={JSON.stringify({ base: url(''), lines, kinds, byPid, free: freePids })}></script>
+<script is:inline>
+function initCk(){
+  var D = JSON.parse(document.getElementById('ck-data').textContent), base = D.base, C = window.JEACart;
+  var root = document.documentElement;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var undo = null, undoTimer = null, sumOpen = false, total = 0;
+  var live = $('ck-live');
+  function say(m){ live.textContent=''; setTimeout(function(){ live.textContent=m; },30); }
+  var MAIL = '<a class="ck-mail" href="mailto:julia@juliaesdaileart.com">julia@juliaesdaileart.com</a>';
+
+  function notes(rs, kind){
+    var used = {}, order = [], titles = [];
+    rs.forEach(function(r){ if(titles.indexOf(r.p.title)<0) titles.push(r.p.title); (D.byPid[r.i.pid]||[]).forEach(function(k){ if(D.kinds[k]!==kind) return; if(!used[k]){ used[k]=[]; order.push(k); } if(used[k].indexOf(r.p.title)<0) used[k].push(r.p.title); }); });
+    return order.map(function(k){
+      var who = used[k].length===titles.length ? '' : '<strong>'+used[k].map(esc).join(', ')+'</strong>: ';
+      return '<li>'+who+esc(D.lines[k]).replace(/julia@juliaesdaileart\.com/g,MAIL)+'</li>';
+    }).join('');
+  }
+  function undoHtml(){ return undo ? '<div class="undo"><span>Removed <strong>'+esc(C.catalog[undo.item.pid].title)+'</strong></span> <button type="button" class="link-btn" data-undo>Undo</button></div>' : ''; }
+
+  function render(){
+    var items = C.items();
+    var rs = items.map(function(i){ var p=C.catalog[i.pid], o=C.opt(i.pid,i.vid,i.val)||p.options[0]; return {i:i,p:p,o:o}; });
+    total = rs.reduce(function(s,r){ return s+r.o.price*r.i.qty; },0);
+    root.classList.toggle('ck-empty', !rs.length);
+    $('ck-undo').innerHTML = undoHtml(); $('ck-undo-empty').innerHTML = undoHtml();
+    var h = '';
+    rs.forEach(function(r, idx){
+      var p=r.p, o=r.o, i=r.i, mx=C.maxFor(i.pid,i.vid,i.val), line=o.price*i.qty;
+      h += '<li class="ck-line" data-idx="'+idx+'">'+
+        (p.thumb?'<span class="ci-thumb"><img src="'+base+p.thumb.src+'" alt="" width="'+p.thumb.w+'" height="'+p.thumb.h+'" decoding="async"></span>':'<span class="ci-thumb ci-noimg" aria-hidden="true"></span>')+
+        '<div class="ck-line-main"><a class="ci-title" href="'+base+'work/'+p.slug+'/">'+esc(p.title)+'</a>'+
+        (o.label?'<p class="ci-variant">'+esc(o.label)+'</p>':'')+
+        (p.oneOfAKind?'<p class="ci-badge"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="currentColor"/></svg> One of a kind</p>':'')+
+        (i.qty>1?'<p class="ci-variant">'+C.money(o.price)+' each</p>':'')+
+        '<div class="ck-line-ctl"><div class="stepper" role="group" aria-label="Quantity for '+esc(p.title)+'">'+
+        '<button type="button" data-dec aria-label="Decrease quantity of '+esc(p.title)+'"'+(i.qty<=1?' disabled':'')+'>−</button>'+
+        '<output aria-live="off">'+i.qty+'</output>'+
+        '<button type="button" data-inc aria-label="Increase quantity of '+esc(p.title)+'"'+(i.qty>=mx?' disabled':'')+'>+</button></div>'+
+        '<button type="button" class="link-btn ck-rm" data-remove aria-label="Remove '+esc(p.title)+(o.label?' – '+esc(o.label):'')+' from order">Remove</button></div></div>'+
+        '<p class="ck-line-p"><span class="sr-only">Line total </span>'+C.money(line)+'</p></li>';
+    });
+    $('ck-lines').innerHTML = h;
+    $('ck-sub').textContent = C.money(total);
+    var free = rs.length>0 && rs.every(function(r){ return D.free.indexOf(r.p.id)>=0; });
+    $('ck-ship').textContent = free ? 'Free' : 'Calculated at checkout';
+    $('ck-total').textContent = C.money(total);
+    $('ck-sumtoggle-t').textContent = (sumOpen?'Hide':'Show')+' order summary · '+C.money(total);
+    var sh = notes(rs,'s'), il = notes(rs,'i');
+    $('ck-d-ship').innerHTML = rs.length ? (sh?'<ul>'+sh+'</ul>':'<p>Shipping for the items in your cart is calculated at checkout.</p>') : '<p>Add items to your cart to see the shipping wording for them.</p>';
+    $('ck-d-intl').innerHTML = il ? '<ul>'+il+'</ul>' : '<p>For international shipping estimates, the shop listings ask you to email Julia before purchasing: '+MAIL+'.</p>';
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('button') : null; if(!t) return;
+    if(t.hasAttribute('data-undo') && undo){ var u=undo; undo=null; clearTimeout(undoTimer); C.restore(u.item,u.idx); render(); say('Restored '+C.catalog[u.item.pid].title+'.'); var rl=document.querySelector('.ck-line[data-idx="'+Math.min(u.idx,C.items().length-1)+'"] [data-remove]'); if(rl) rl.focus(); return; }
+    var li = t.closest('.ck-line');
+    if(li && (t.hasAttribute('data-inc')||t.hasAttribute('data-dec')||t.hasAttribute('data-remove'))){
+      var idx = Number(li.getAttribute('data-idx')), it = C.items()[idx]; if(!it) return;
+      var title = C.catalog[it.pid].title;
+      if(t.hasAttribute('data-remove')){
+        var rm = C.removeAt(idx); undo = { item:rm, idx:idx }; clearTimeout(undoTimer); undoTimer = setTimeout(function(){ undo=null; render(); }, 8000);
+        render(); say('Removed '+title+' from your order. Undo is available.');
+        var ubs = document.querySelectorAll('[data-undo]'); for(var q=0;q<ubs.length;q++){ if(ubs[q].offsetParent!==null){ ubs[q].focus(); break; } } return;
+      }
+      var inc = t.hasAttribute('data-inc');
+      C.setQty(idx, it.qty + (inc?1:-1)); render();
+      say(title+' quantity '+C.items()[idx].qty+'. Subtotal '+C.money(total)+'.');
+      var again = document.querySelector('.ck-line[data-idx="'+idx+'"] '+(inc?'[data-inc]':'[data-dec]'));
+      if(again){ if(again.disabled){ var alt=again.parentNode.querySelector('button:not([disabled])'); (alt||again).focus(); } else again.focus(); }
+      return;
+    }
+    if(t.id==='ck-sumtoggle'){ sumOpen=!sumOpen; $('ck-sum').classList.toggle('open',sumOpen); t.setAttribute('aria-expanded',String(sumOpen)); $('ck-sumtoggle-t').textContent=(sumOpen?'Hide':'Show')+' order summary · '+C.money(total); return; }
+    if(t.id==='ck-disc-t'){ var o=t.getAttribute('aria-expanded')!=='true'; t.setAttribute('aria-expanded',String(o)); $('ck-disc-p').hidden=!o; t.parentNode.classList.toggle('open',o); if(o) $('ck-code').focus(); return; }
+    if(t.id==='ck-apply'){ say('Discount codes are applied on the live store. Nothing is applied here.'); $('ck-disc-note').classList.add('flash'); return; }
+    if(t.hasAttribute('data-wallet')){ var m=t.getAttribute('data-wallet')+' is a preview placeholder and does nothing.'; say(m); $('ck-wnote').querySelector('span').textContent='Preview only: '+m; return; }
+    if(t.classList.contains('ck-addapt')){ var w=$(t.id.replace('addapt','aptwrap')); w.hidden=false; t.hidden=true; t.setAttribute('aria-expanded','true'); var inp=w.querySelector('input'); if(inp) inp.focus(); return; }
+  });
+
+  // ---- inline validation (text + icon, never colour alone). Nothing is stored or sent. ----
+  function msgFor(el){
+    var v = el.value.trim(), kind = el.getAttribute('data-kind'), req = el.getAttribute('aria-required')==='true';
+    if(!v) return req ? (el.getAttribute('data-msg')||'') : '';
+    if(kind==='email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Enter a valid email address, like name@example.com.';
+    if(kind==='zip'){ var c=$(el.id.split('-')[0]+'-country'); if(c && c.value==='US' && !/^\d{5}(-\d{4})?$/.test(v)) return 'Enter a 5-digit ZIP code, like 93940.'; }
+    if(kind==='tel' && !/^[+()\-.\s\d]{7,}$/.test(v)) return 'Enter a valid phone number, or leave this blank.';
+    return '';
+  }
+  function mark(el, msg){
+    var f = el.closest('[data-field]'), err = f.querySelector('.ck-err');
+    if(msg){ err.querySelector('span').textContent = msg; err.hidden = false; el.setAttribute('aria-invalid','true'); f.classList.add('is-invalid'); }
+    else { err.hidden = true; el.removeAttribute('aria-invalid'); f.classList.remove('is-invalid'); }
+    return !msg;
+  }
+  var form = $('ck-form');
+  form.addEventListener('focusout', function(e){ var el=e.target; if(el.tagName==='INPUT' && el.type!=='checkbox' || el.tagName==='SELECT'){ if(el.hasAttribute('data-msg')||el.getAttribute('data-kind')) mark(el, msgFor(el)); } });
+  form.addEventListener('input', function(e){ var el=e.target; if(el.getAttribute && el.getAttribute('aria-invalid')==='true') mark(el, msgFor(el)); });
+  form.addEventListener('change', function(e){ var el=e.target;
+    if(el.id==='bill-same'){ $('bill-fields').hidden = el.checked; return; }
+    if(/-country$/.test(el.id)){ var z=$(el.id.split('-')[0]+'-zip'); if(z && z.value) mark(z, msgFor(z)); } });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var bad = [], fields = form.querySelectorAll('input[data-kind],input[data-msg]');
+    Array.prototype.forEach.call(fields, function(el){ if(el.offsetParent===null) return; if(!mark(el, msgFor(el))) bad.push(el); });
+    var st = $('ck-status');
+    st.textContent = bad.length ? 'Design preview: nothing was submitted. '+bad.length+(bad.length===1?' field needs':' fields need')+' attention.' : 'Design preview: nothing was submitted or saved. Orders aren\'t taken here.';
+    if(bad.length) bad[0].focus();
+  });
+
+  document.addEventListener('jea:cart', render);
+  window.addEventListener('storage', function(e){ if(e.key==='jea-cart-v1') render(); });
+  window.addEventListener('pageshow', render);
+  render();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCk); else initCk();
+</script>
+<style is:global>
+.ck{padding-top:1rem;padding-bottom:3rem}
+.ck label{margin:0}
+.ck-banner{display:flex;gap:.9rem;align-items:flex-start;margin:0 0 1.5rem;padding:1rem 1.1rem;background:#fbf3e0;border:1px solid #d9c9a3;border-radius:14px;color:#1d2a30;box-shadow:0 4px 14px #1d2a300a,inset 0 0 0 3px #fbf3e0,inset 0 0 0 4px #e6d8b6}
+.ck-banner-i{flex:none;margin-top:.1rem;color:#173538}
+.ck-banner-t{margin:0;font-family:var(--serif);font-size:1.25rem;line-height:1.3;font-weight:500}
+.ck-banner-s{margin:.2rem 0 .1rem;font-size:.95rem;color:#3b4a50}
+.ck-shoplink{display:inline-flex;align-items:center;gap:.4rem;min-height:48px;padding:.3rem 0;color:#173538;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.ck-head{margin:0 0 1.25rem}.ck-head h1{margin:.1rem 0 0}
+.ck-grid{display:grid;gap:1.25rem;align-items:start}
+.ck-main{display:grid;gap:1.25rem;min-width:0}
+.ck-card{position:relative;background:#fffdf9;border:1px solid #e3dccf;border-radius:14px;padding:1.25rem 1.1rem;box-shadow:0 6px 18px #1d2a300d,inset 0 0 0 4px #fffdf9,inset 0 0 0 5px #ece5d6}
+.ck-h{display:flex;align-items:center;gap:.7rem;margin:0 0 1rem;font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1.25}
+.ck-num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;border:1px solid #173538;border-radius:50%;background:#f6f2ea;color:#173538;font-size:1.05rem;box-shadow:inset 0 0 0 2px #fffdf9,inset 0 0 0 3px #e4dccd}
+.ck-eyebrow{margin:0 0 .6rem;text-transform:uppercase;letter-spacing:.14em;font-family:var(--sans);font-size:.8rem;font-weight:600;color:#3b4a50}
+.ck-req-note{margin:0;font-size:.92rem;color:var(--muted)}
+.ck-form{display:grid;gap:1.25rem}
+/* summary: mobile toggle, desktop always-open sticky card */
+.ck-sumtoggle{display:flex;align-items:center;gap:.7rem;width:100%;min-height:56px;padding:.5rem 1rem;background:#fffdf9;border:1px solid #cfc6b6;border-radius:14px;color:#173538;font:inherit;font-weight:600;font-size:1rem;cursor:pointer;text-align:left;box-shadow:0 4px 12px #1d2a3008}
+.ck-sumtoggle-t{flex:1}
+.ck-sum.open .ck-sumtoggle .co-chev{transform:rotate(180deg)}
+.ck-sum.open .ck-sumtoggle{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.ck-sumpanel{display:none;border-top:0;border-top-left-radius:0;border-top-right-radius:0}
+.ck-sum.open .ck-sumpanel{display:block}
+.ck-sumpanel .ck-h{display:none}
+.ck-lines{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.ck-loading{color:var(--muted);min-height:3rem}
+.ck-line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:.8rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.ck-line .ci-thumb{width:72px;height:72px}
+.ck-line-main{min-width:0}
+.ck-line-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin-top:.35rem}
+.ck-line-p{margin:0;font-weight:600;font-variant-numeric:tabular-nums;font-family:var(--serif);font-size:1.1rem}
+.ck-rm{font-size:.92rem}
+.ck-disc{margin:1rem 0 0;border-bottom:1px solid var(--line);padding-bottom:.5rem}
+.ck-disc-t{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:.3rem 0;background:none;border:0;font:inherit;font-weight:600;color:#173538;cursor:pointer;text-align:left}
+.ck-disc.open .co-chev{transform:rotate(180deg)}
+.ck-disc-row{display:flex;gap:.6rem;margin:.4rem 0 .5rem}.ck-disc-row input{flex:1;min-width:0}
+.ck-note{display:flex;gap:.5rem;align-items:flex-start;margin:.6rem 0 0;font-size:.92rem;color:#3b4a50}
+.ck-note svg{flex:none;margin-top:.15rem;color:#173538}
+.ck-note.flash{font-weight:600}
+.ck-totals{margin:1rem 0 0;display:grid;gap:.5rem}
+.ck-totals div{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.ck-totals dt{color:var(--muted)}.ck-totals dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.ck-totals .ck-total{margin-top:.4rem;padding-top:.8rem;border-top:3px double #d9d1c1;font-family:var(--serif);font-size:1.4rem}
+.ck-totals .ck-total dt{color:var(--ink)}
+/* fields */
+.ck-field{margin:0 0 1rem}
+.ck-field label{display:block;margin:0 0 .35rem;font-weight:600;font-size:.95rem;color:var(--ink)}
+.ck-opt{font-weight:400;color:var(--muted)}
+.ck input[type=text],.ck input[type=email],.ck input[type=tel],.ck select{display:block;width:100%;min-height:48px;padding:.6rem .85rem;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1.5px solid #8a8274;border-radius:10px}
+.ck input:focus-visible,.ck select:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.ck-field.is-invalid input{border:2px solid #7a4a00;background:#fff8ec}
+.ck-err{display:flex;gap:.45rem;align-items:flex-start;margin:.4rem 0 0;padding:.4rem .6rem;border-left:4px solid #7a4a00;background:#fbf0d9;color:#1d2a30;font-size:.92rem;font-weight:600;border-radius:0 6px 6px 0}
+.ck-err[hidden]{display:none}
+.ck-err svg{flex:none;margin-top:.1rem;color:#7a4a00}
+.ck-row2{display:grid;gap:0 .8rem}.ck-row3{display:grid;gap:0 .8rem;grid-template-columns:1fr 1fr}.ck-row3>.ck-field:first-child{grid-column:1/-1}
+.ck-addapt{margin:-.4rem 0 .6rem;display:inline-flex;align-items:center}
+.ck-addapt[hidden]{display:none}
+.ck-check{position:relative;display:flex;align-items:center;gap:.7rem;min-height:48px;cursor:pointer;color:var(--ink);font-size:1rem}
+.ck-check input{position:absolute;z-index:1;opacity:0;width:24px;height:24px;margin:0;left:0;top:50%;transform:translateY(-50%)}
+.ck-box{flex:none;width:24px;height:24px;border:1.5px solid #5f574a;border-radius:6px;background:#fff;display:inline-flex;align-items:center;justify-content:center}
+.ck-check input:checked + .ck-box{background:#173538;border-color:#173538}
+.ck-check input:checked + .ck-box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ck-check input:focus-visible + .ck-box{outline:3px solid var(--sea);outline-offset:3px}
+#bill-fields{margin-top:1rem}#bill-fields[hidden]{display:none}
+/* express wallets */
+.ck-wallets{display:grid;gap:.6rem}
+.ck-wallet{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:.4rem 1rem;border-radius:10px;border:1.5px solid #000;font:inherit;font-weight:600;font-size:1rem;cursor:not-allowed}
+.ck-apple,.ck-google{background:#000;color:#fff}
+.ck-generic{background:#fffdf9;color:#173538;border-color:#173538;box-shadow:inset 0 0 0 3px #fffdf9,inset 0 0 0 4px #d9d1c1}
+.ck-wallet:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.ck-or{display:flex;align-items:center;gap:.8rem;margin:1.1rem 0 0;color:var(--muted);font-size:.92rem}
+.ck-or::before,.ck-or::after{content:"";flex:1;height:1px;background:#d9d1c1}
+.ck-pay{display:flex;align-items:center;gap:.9rem;min-height:116px;padding:1rem 1.1rem;border:1.5px dashed #8a8274;border-radius:12px;background:#f6f2ea;color:#173538;box-shadow:inset 0 1px 3px #1d2a300f}
+.ck-pay p{margin:0;font-weight:600;color:var(--ink)}
+.ck-pay svg{flex:none}
+.ck-place{display:grid;gap:.8rem}
+.ck-reason{display:flex;gap:.55rem;align-items:flex-start;margin:0;padding:.75rem .9rem;background:#fbf3e0;border:1px solid #d9c9a3;border-radius:10px;font-size:.95rem;color:#1d2a30}
+.ck-reason svg{flex:none;margin-top:.1rem;color:#173538}
+.ck-status{margin:0;min-height:1.5em;font-weight:600;color:#173538}
+.ck-emptystate{display:none}
+.ck-empty .ck-emptystate{display:block}.ck-empty .ck-grid{display:none}
+.ck-emptycard{max-width:34rem;margin:0 auto;text-align:center;padding:2.5rem 1.25rem}
+.ck-empty-t{margin:0 0 .4rem;font-family:var(--serif);font-size:1.6rem}
+.ck-empty-s{margin:0 0 1.2rem;color:var(--muted)}
+.ck-mail{display:inline-flex;align-items:center;min-height:48px;padding:.4rem .1rem}
+.ck-info .co-more-body ul .ck-mail{min-height:48px}
+.ck-ns{color:var(--muted)}
+@media(min-width:620px){
+  .ck-wallets{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ck-row2{grid-template-columns:1fr 1fr}
+  .ck-row3{grid-template-columns:1.4fr 1fr 1fr}.ck-row3>.ck-field:first-child{grid-column:auto}
+  .ck-card{padding:1.5rem}
+}
+@media(min-width:960px){
+  .ck-grid{grid-template-columns:minmax(0,1fr) 24rem;gap:2.25rem}
+  .ck-main{grid-column:1;grid-row:1}
+  .ck-aside{grid-column:2;grid-row:1;position:sticky;top:1rem;padding:4px;margin:-4px}
+  .ck-sumtoggle{display:none}
+  .ck-sumpanel{display:flex;flex-direction:column;max-height:calc(100vh - 2rem - 8px);border-top:1px solid #e3dccf;border-radius:14px}
+  .ck-sumpanel>*{flex:none}.ck-sumpanel>.ck-lines{flex:0 1 auto;min-height:7rem;overflow:auto;padding:2px 2px 0}
+  .ck-line .ci-thumb{width:64px;height:64px}.ck-line{grid-template-columns:64px minmax(0,1fr) auto}
+  .ck-sumpanel .ck-h{display:flex}
+}
+@media(max-width:379px){.ck-card{padding:1rem .85rem}.ck-line{grid-template-columns:60px minmax(0,1fr) auto;gap:.6rem}.ck-line .ci-thumb{width:60px;height:60px}.ck-wallet{padding-inline:.6rem}}
+@media(prefers-reduced-motion:reduce){.co-chev{transition:none}}
+</style>
+</Base>

@@ -1,24 +1,7 @@
 ---
-import Base from '../layouts/Base.astro';
-import { url, all } from '../lib/data';
-// Her own shipping / international wording, verbatim, taken from each product description (same rules as the product page buy box).
-const lines: string[] = [];
-const kinds: string[] = [];
-const byPid: Record<string, number[]> = {};
-const add = (pid: number, text: string, kind: string) => {
-  let k = lines.indexOf(text);
-  if (k < 0) { lines.push(text); kinds.push(kind); k = lines.length - 1; }
-  (byPid[pid] ||= []).push(k);
-};
-for (const p of all) {
-  const d = p.description || '';
-  if (/This piece comes with free shipping!/i.test(d)) add(p.id, 'This piece comes with free shipping!', 's');
-  else if (/This item has free shipping!/i.test(d)) add(p.id, 'This item has free shipping!', 's');
-  if (/Items will be shipped within 5-6 business days of the order being placed/i.test(d)) add(p.id, 'Items will be shipped within 5-6 business days of the order being placed.', 's');
-  if (/All pieces can be shipped internationally!/i.test(d)) add(p.id, 'All pieces can be shipped internationally! There will be additional fees – please email me at julia@juliaesdaileart.com for a shipping estimate prior to purchasing.', 'i');
-  else if (/not available for international purchase via my website/i.test(d)) add(p.id, 'This item is not available for international purchase via my website, however I do ship internationally! Please contact me at julia@juliaesdaileart.com to purchase as shipping costs will be added to the item.', 'i');
-  else if (/For international shipping please contact me/i.test(d)) add(p.id, 'For international shipping please contact me at julia@juliaesdaileart.com to calculate shipping costs prior to purchase.', 'i');
-}
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/data';
+import { lines, kinds, byPid } from '../../lib/shipcopy';
 ---
 <Base title="Checkout handoff" description="Move your cart to Julia Esdaile Art's shop to complete checkout." noindex>
 <div class="wrap co">

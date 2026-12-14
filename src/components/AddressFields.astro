@@ -1,0 +1,28 @@
+---
+import Field from './Field.astro';
+const { p, tok, withPhone = false } = Astro.props;
+const countries: [string, string][] = ['US','CA','GB','AU','NZ','IE','DE','FR','ES','IT','NL','BE','CH','AT','SE','NO','DK','FI','PT','MX','JP','KR','SG','HK'].map((c) => [c, new Intl.DisplayNames(['en'], { type: 'region' }).of(c) || c]);
+---
+<div class="ck-addr">
+  <div class="ck-field" data-field>
+    <label for={p + '-country'}>Country / region</label>
+    <select id={p + '-country'} name={p + '-country'} autocomplete={tok + ' country'} aria-required="true">
+      {countries.map(([c, n]) => <option value={c} selected={c === 'US'}>{n}</option>)}
+    </select>
+  </div>
+  <div class="ck-row2">
+    <Field id={p + '-first'} label="First name" ac={tok + ' given-name'} msg="Enter your first name." />
+    <Field id={p + '-last'} label="Last name" ac={tok + ' family-name'} msg="Enter your last name." />
+  </div>
+  <Field id={p + '-addr'} label="Address" ac={tok + ' address-line1'} msg="Enter your street address." />
+  <button type="button" class="link-btn ck-addapt" id={p + '-addapt'} aria-expanded="false" aria-controls={p + '-aptwrap'}>+ Add apartment, suite</button>
+  <div id={p + '-aptwrap'} hidden>
+    <Field id={p + '-apt'} label="Apartment, suite, etc." ac={tok + ' address-line2'} optional />
+  </div>
+  <div class="ck-row3">
+    <Field id={p + '-city'} label="City" ac={tok + ' address-level2'} msg="Enter your city." />
+    <Field id={p + '-state'} label="State / region" ac={tok + ' address-level1'} msg="Enter your state or region." />
+    <Field id={p + '-zip'} label="ZIP / postal code" ac={tok + ' postal-code'} kind="zip" msg="Enter your ZIP or postal code." />
+  </div>
+  {withPhone && <Field id={p + '-phone'} label="Phone" ac="tel" type="tel" kind="tel" optional inputmode="tel" />}
+</div>

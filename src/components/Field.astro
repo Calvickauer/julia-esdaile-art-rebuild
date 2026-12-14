@@ -1,0 +1,8 @@
+---
+const { id, label, ac, type = 'text', msg, optional = false, inputmode, kind } = Astro.props;
+---
+<div class="ck-field" data-field>
+  <label for={id}>{label}{optional && <span class="ck-opt"> (optional)</span>}</label>
+  <input id={id} name={id} type={type} autocomplete={ac} inputmode={inputmode} data-kind={kind} data-msg={msg} aria-required={optional ? undefined : 'true'} aria-describedby={id + '-err'} spellcheck="false" />
+  <p class="ck-err" id={id + '-err'} hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.4v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span></span></p>
+</div>

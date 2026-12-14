@@ -24,7 +24,7 @@ import { url } from '../lib/data';
   var live=document.getElementById('cart-live'), toast=document.getElementById('toast');
   var lastFocus=null, undoItem=null, undoTimer=null, toastTimer=null, picker=null;
   function load(){ try{ var a=JSON.parse(localStorage.getItem(KEY)||'[]'); return Array.isArray(a)?a.filter(function(i){return catalog[i.pid];}):[]; }catch(e){ return []; } }
-  function save(c){ try{ localStorage.setItem(KEY, JSON.stringify(c)); }catch(e){} }
+  function save(c){ try{ localStorage.setItem(KEY, JSON.stringify(c)); }catch(e){} document.dispatchEvent(new CustomEvent('jea:cart', { detail:{ cart:c } })); }
   var cart=load();
   function keyOf(o){ return (o.vid||0)+'|'+(o.val||''); }
   function opt(pid, vid, val){ var p=catalog[pid]; if(!p) return null; var c=p.options.filter(function(o){ return (o.vid||null)===(vid||null); }); if(val){ var m=c.filter(function(o){ return o.val===val; }); if(m.length) return m[0]; } return c[0]||null; }
@@ -165,10 +165,13 @@ import { url } from '../lib/data';
   }
   document.getElementById('cart-checkout').addEventListener('click', function(){
     if(!cart.length) return;
-    if(cart.length===1){ location.href=wooUrl(cart[0], 'checkout'); return; }
+        if(location.pathname===base+'checkout/'){ drawer.close(); return; }
     location.href=base+'checkout/';
   });
-  window.JEACart={ add:add, open:openDrawer, pick:openPicker, items:function(){ return cart.slice(); }, url:wooUrl, catalog:catalog, opt:opt, render:render, maxFor:maxFor, money:money };
+  function setQty(idx, q){ var it=cart[idx]; if(!it) return false; it.qty=Math.max(1, Math.min(maxFor(it.pid,it.vid,it.val), q)); save(cart); render(); return true; }
+  function removeAt(idx){ var it=cart[idx]; if(!it) return null; cart.splice(idx,1); save(cart); render(); return it; }
+  function restore(item, idx){ cart.splice(Math.min(idx, cart.length), 0, item); save(cart); render(); }
+  window.JEACart={ setQty:setQty, removeAt:removeAt, restore:restore, add:add, open:openDrawer, pick:openPicker, items:function(){ return cart.slice(); }, url:wooUrl, catalog:catalog, opt:opt, render:render, maxFor:maxFor, money:money };
   // quick add buttons on cards
   document.addEventListener('click', function(e){
     var b=e.target.closest('[data-quick-add]'); if(!b) return;
