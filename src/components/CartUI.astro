@@ -88,6 +88,11 @@ import { url } from '../lib/data';
     var mx=maxFor(pid, vid, o.val);
     var ex=cart.find(function(i){ return same(i, pid, o); });
     var capped=false;
+    if(!ex && p.oneOfAKind && cart.some(function(i){ return String(i.pid)===pid; })){
+      var other=p.title+' is one of a kind and already in your cart';
+      showToast(other, true); announce(other+'. Cart has '+count()+' items.');
+      return false;
+    }
     if(ex){ var nq=Math.min(mx, ex.qty+qty); capped = nq===ex.qty; ex.qty=nq; }
     else cart.push({ pid:Number(pid), vid:vid, val:o.val||null, qty:Math.min(mx, qty) });
     save(cart); undoItem=null; render();
@@ -134,7 +139,7 @@ import { url } from '../lib/data';
       if(t.hasAttribute('data-picker-add') && picker.k!=null){ var p=catalog[picker.pid]; var o=p.options[picker.k]; picker=null; add(p.id, o.vid, 1, o.val); render(); return; }
       return;
     }
-    if(t.hasAttribute('data-undo') && undoItem){ cart.splice(Math.min(undoItem.idx, cart.length), 0, undoItem.item); save(cart); announce('Restored '+catalog[undoItem.item.pid].title+' to cart.'); undoItem=null; clearTimeout(undoTimer); render(); return; }
+    if(t.hasAttribute('data-undo') && undoItem){ var ri=Math.min(undoItem.idx, cart.length); cart.splice(ri, 0, undoItem.item); save(cart); announce('Restored '+catalog[undoItem.item.pid].title+' to cart.'); undoItem=null; clearTimeout(undoTimer); render(); var rl=body.querySelector('.cart-item[data-idx="'+ri+'"]'); var rf=rl && (rl.querySelector('[data-remove]')||rl.querySelector('a')); if(rf) rf.focus(); else document.getElementById('cart-close').focus(); return; }
     var li=t.closest('.cart-item'); if(!li) return;
     var idx=Number(li.dataset.idx), it=cart[idx]; if(!it) return;
     if(t.hasAttribute('data-inc')){ it.qty=Math.min(maxFor(it.pid,it.vid,it.val), it.qty+1); }
@@ -163,7 +168,7 @@ import { url } from '../lib/data';
     if(cart.length===1){ location.href=wooUrl(cart[0], 'checkout'); return; }
     location.href=base+'checkout/';
   });
-  window.JEACart={ add:add, open:openDrawer, pick:openPicker, items:function(){ return cart.slice(); }, url:wooUrl, catalog:catalog, render:render, maxFor:maxFor, money:money };
+  window.JEACart={ add:add, open:openDrawer, pick:openPicker, items:function(){ return cart.slice(); }, url:wooUrl, catalog:catalog, opt:opt, render:render, maxFor:maxFor, money:money };
   // quick add buttons on cards
   document.addEventListener('click', function(e){
     var b=e.target.closest('[data-quick-add]'); if(!b) return;

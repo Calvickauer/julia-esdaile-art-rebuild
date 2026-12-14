@@ -183,3 +183,16 @@ body.has-mobile-bar .toast{bottom:5.5rem}
 
 .desc-block{max-width:46rem;margin:0 0 2rem}
 @media(min-width:900px){.buybox{max-height:calc(100vh - 2rem);overflow:auto}}
+
+/* QA cards+cart round 2 */
+body.has-mobile-bar{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.toast :focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.card:hover,.card:focus-within{transform:none}}
+.opt{border-color:#8a8274}
+.stepper button[disabled]{color:#6f7a7d}
+.card-title a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.35rem .25rem}
+a.ci-title{display:inline-flex;align-items:center;min-height:44px;padding:.35rem 0}
+.lb-bar button{min-height:48px}
+.bb-price .bb-total{font-family:var(--sans);font-size:1rem;font-weight:500;color:#3b4a50;margin-left:.3rem}
+.bb-price .bb-unit{display:block;font-family:var(--sans);font-size:1rem;font-weight:500;color:#3b4a50;margin-top:.15rem}
+.mb-price .bb-total{font-family:var(--sans);font-size:.9rem;font-weight:500;color:#3b4a50;margin-left:.25rem}

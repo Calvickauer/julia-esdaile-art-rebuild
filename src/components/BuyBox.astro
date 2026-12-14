@@ -65,9 +65,13 @@ function initBuyBox(){
   var priceEl=document.getElementById('bb-price'), mbPrice=document.getElementById('mb-price'), msg=document.getElementById('bb-msg');
   var qEl=document.getElementById('bb-qty'), dec=document.getElementById('bb-dec'), inc=document.getElementById('bb-inc');
   function money(n){ return C.money(n); }
+  function esc2(s){ return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
   function refresh(){
-    var t = sel==null ? 'From '+money(Math.min.apply(null,p.options.map(function(o){return o.price;}))) : money(p.options[sel].price*qty);
-    priceEl.textContent=t; mbPrice.textContent=t;
+    var t, sub='';
+    if(sel==null){ t='From '+money(Math.min.apply(null,p.options.map(function(o){return o.price;}))); }
+    else { var u=p.options[sel].price; t=money(u*qty); if(qty>1) sub=qty+' × '+money(u)+' each'; }
+    priceEl.innerHTML = esc2(t) + (sub ? ' <span class="bb-total">total</span><span class="bb-unit"> · '+esc2(sub)+'</span>' : '');
+    mbPrice.innerHTML = esc2(t) + (sub ? ' <span class="bb-total">total</span>' : '');
     if(qEl){ qEl.textContent=qty; var mx= sel==null ? 99 : C.maxFor(pid, p.options[sel].vid, p.options[sel].val); dec.disabled = qty<=1; inc.disabled = qty>=mx; }
   }
   box.querySelectorAll('input[name=bb-opt]').forEach(function(r){ r.addEventListener('change', function(){ sel=Number(r.value); qty=1; msg.textContent=''; refresh(); }); });
